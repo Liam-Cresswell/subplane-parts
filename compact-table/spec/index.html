@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compact table parts</title>
+<meta name="claude:search" content="A proposal for a compact table component to rebuild in Vue and Tailwind. It shows a working table whose rows open to nested rows, the three parts it is made of, the props of each of its three row levels, the layouts it covers, and the repository it will live in. Similar to a component spec page in a design system's documentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(oklch(97.5% 0 0),oklch(12% 0 0));
+--box:light-dark(#fff,oklch(15.5% 0 0));
+--soft:light-dark(oklch(98% 0 0),oklch(17.5% 0 0));
+--sunk:light-dark(oklch(96% 0 0),oklch(24% 0 0));
+--line:light-dark(oklch(93% 0 0),oklch(24% 0 0));
+--line2:light-dark(oklch(86% 0 0),oklch(37% 0 0));
+--ink:light-dark(oklch(19.5% 0 0),oklch(96% 0 0));
+--ink2:light-dark(oklch(39% 0 0),oklch(72% 0 0));
+--ink3:light-dark(oklch(54% 0 0),oklch(60% 0 0));
+--hover:light-dark(oklch(0% 0 0 / .035),oklch(100% 0 0 / .05));
+--focus:light-dark(oklch(55.58% .1622 252.2),oklch(76.42% .1257 249.5));
+--ok:light-dark(oklch(60% .15 155),oklch(70% .15 155));
+--warn:light-dark(oklch(70% .16 67),oklch(75% .14 70));
+--bad:light-dark(oklch(57% .22 29),oklch(65% .17 20));
+--todo:light-dark(oklch(70% 0 0),oklch(50% 0 0))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:40px max(16px,4vw) 80px}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.05;font-weight:550;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:20px;font-weight:550;margin:56px 0 6px;letter-spacing:-.01em}
+h3{font-size:15px;font-weight:550;margin:28px 0 6px}
+p{margin:0 0 12px;max-width:68ch;color:var(--ink2)}
+p.lead{font-size:17px;color:var(--ink)}
+code,.mono{font-family:'Geist Mono',ui-monospace,monospace;font-size:.9em}
+p code,li code,td code{background:var(--sunk);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--box);border:.75px solid var(--line2);border-radius:8px;padding:14px 16px;font:13px/1.6 'Geist Mono',monospace;margin:0}
+.tabs{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:2px;overflow-x:auto;border-bottom:.75px solid var(--line2);margin:24px 0 0;scrollbar-width:none}
+.tabs button{flex:none;font:inherit;font-size:14px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink3);padding:12px 12px 10px;cursor:pointer;min-height:44px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+.tabs button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:4px}
+.tabs b{font-weight:450;color:var(--ink3);margin-right:6px;font-variant-numeric:tabular-nums}
+.panel h2:first-child{margin-top:32px}
+.next{display:flex;justify-content:flex-end;gap:8px;margin-top:40px;padding-top:20px;border-top:.75px solid var(--line)}
+.next button{font:inherit;font-size:14px;font-weight:500;background:var(--box);color:var(--ink);border:.75px solid var(--line2);border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px}
+.next button:hover{background:var(--hover)}
+.next button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 0}
+.nav a{color:var(--ink2);text-decoration:none;border:.75px solid var(--line2);border-radius:999px;padding:4px 12px;font-size:13px}
+.nav a:hover{color:var(--ink);background:var(--hover)}
+.scroll{overflow-x:auto}
+ul{padding-left:20px;color:var(--ink2);max-width:68ch}li{margin:4px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
+.card{background:var(--box);border:.75px solid var(--line);border-radius:8px;padding:16px 18px}
+.card h3{margin:0 0 4px}.card p{margin:0;font-size:14px}
+.lvl{display:inline-block;font-size:12px;color:var(--ink3);border:.75px solid var(--line2);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+
+/* the compact table */
+.ct{background:var(--box);border:.75px solid var(--line);border-radius:8px;overflow:hidden}
+.ct table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;font-size:14px}
+.ct td,.ct th{border-bottom:.75px solid var(--line);height:40px;padding:10px 16px 8px;vertical-align:top;white-space:nowrap}
+.ct tr:last-child>td{border-bottom:0}
+.ct tr.dash>td,.ct tr.dash>th{border-bottom-style:dashed}
+.ct th{font-weight:450;color:var(--ink3);height:36px;padding-top:8px;font-size:13px}
+.ct .chev{width:1px;padding-right:0}
+.ct .lab{width:176px;min-width:176px}
+.ct .val{width:100%;max-width:0}
+.ct .end{width:1px;text-align:right}
+.ct col.labc{width:176px}
+.ct .cut{display:block;overflow:hidden;text-overflow:ellipsis}
+.ct .sec{color:var(--ink2)}
+.ct .wrap{white-space:normal}
+.ct tr[aria-expanded]{cursor:pointer}
+.ct tr[aria-expanded]:hover>td{background:var(--hover)}
+.ct tr[aria-disabled]{cursor:not-allowed}
+.ct tr[aria-disabled] .cv{opacity:.4}
+.ct tr:focus-visible{outline:none}
+.ct tr:focus-visible>td{box-shadow:inset 0 2px 0 0 var(--focus),inset 0 -2px 0 0 var(--focus)}
+.ct tr:focus-visible>td:first-child{box-shadow:inset 2px 2px 0 0 var(--focus),inset 0 -2px 0 0 var(--focus)}
+.ct tr:focus-visible>td:last-child{box-shadow:inset -2px 2px 0 0 var(--focus),inset 0 -2px 0 0 var(--focus)}
+.ct tr.head>th{background:var(--soft)}
+.cv{display:inline-flex;width:12px;height:20px;align-items:center;justify-content:center;transition:transform .2s}
+tr[aria-expanded=true] .cv{transform:rotate(90deg)}
+.cv svg{width:10px;height:10px;stroke:var(--ink2);fill:none;stroke-width:2.2}
+.bl{display:inline-flex;align-items:center;gap:4px;height:24px;margin:-2px 0;padding:0 8px;border-radius:6px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;opacity:0;transition:opacity .12s}
+.bl:hover{background:var(--hover)}.bl:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.ct tr:hover .bl,.ct tr:focus .bl,.ct tr:focus-within .bl{opacity:1}
+@media (hover:none){.bl{opacity:1}}
+.tag{display:inline-block;font:12px/18px 'Geist Mono',monospace;background:var(--sunk);border-radius:4px;padding:0 6px;margin-right:4px;color:var(--ink)}
+.st{display:inline-flex;align-items:center;height:20px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.codecell{width:100%;font:12.5px/1.6 'Geist Mono',monospace;background:var(--sunk);border-radius:6px;padding:8px 10px;white-space:pre;overflow-x:auto;color:var(--ink);margin:-2px 0}
+.demo-head{margin:28px 0 12px}
+.demo-head h3{margin:0}.demo-head p{margin:0;font-size:14px}
+.note{font-size:13px;color:var(--ink3);margin-top:8px}
+.examples,.spec-examples{display:grid;gap:28px;margin-top:8px}
+.ex h3{margin:0 0 4px}
+.ex h3{margin:0 0 4px}.ex p{font-size:14px}
+
+/* the level diagram */
+.levels{display:grid;gap:8px;margin-top:16px}
+.levels div{background:var(--box);border:.75px solid var(--line);border-radius:8px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 16px}
+.levels div:nth-child(2){margin-left:24px}.levels div:nth-child(3){margin-left:48px}
+.levels b{font-weight:550}.levels span{color:var(--ink2);font-size:14px}
+@media(max-width:600px){.levels div{grid-template-columns:1fr}}
+
+/* props tables */
+.props{border-collapse:collapse;width:100%;table-layout:fixed;min-width:640px;font-size:14px;background:var(--box);border:.75px solid var(--line);border-radius:8px}
+.props th,.props td{text-align:left;padding:9px 14px;border-bottom:.75px solid var(--line);vertical-align:top}
+.props th{font-weight:450;color:var(--ink3);font-size:13px}
+.props th:nth-child(1){width:176px}.props th:nth-child(2){width:280px}
+.props td:nth-child(2){color:var(--ink2)}
+.props tr:last-child td{border-bottom:0}
+.tree{font:13px/1.7 'Geist Mono',monospace;color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){.cv,.bl{transition:none}}
+@media(max-width:600px){.props{font-size:13px}}
+.cth{margin:20px 0 12px}.cth h3{margin:0}.cth p{margin:2px 0 0;font-size:14px}
+.ln{display:inline-block;width:2ch;margin-right:12px;text-align:right;color:var(--ink3);user-select:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ct.gallery .bl{opacity:1}
+.ct.gallery td:first-child{width:176px;min-width:176px}
+.anat{display:grid;gap:12px;margin-top:16px}
+.anat .ct td{position:relative}
+.anat .ct td.pad{background:repeating-linear-gradient(135deg,var(--sunk) 0 4px,transparent 4px 8px);padding:0;width:16px;min-width:16px}
+.measure{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--ink3)}
+.measure b{color:var(--ink);font-weight:500;margin-right:6px}
+</style>
+  <script type="module" crossorigin src="./assets/index-DybWTEFj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CNqK6sQm.css">
+</head>
+<body>
+<main>
+<h1>Compact table</h1>
+<p class="lead">One table whose rows open to show more rows, at most two levels down. It is built from the smallest part up: a cell's box, the cells that sit in it, the rows made of cells, and the table that holds the rows.</p>
+<p>This is the first thing in <code>subplane-parts</code>: the compact table, packaged from Subplane's <code>TableCompact</code>, <code>Cell</code> and <code>CellBase</code>. To be rebuilt in another design system's stack: AGENTS.md beside this page is the brief. Read the tabs in order. The tables on this page are placed by Subplane's own components, in React, so they look as the parts will once converted.</p>
+<div class="tabs" role="tablist" aria-label="Sections" id="tabs"></div>
+
+<section class="panel" role="tabpanel" id="cellbase" aria-labelledby="tab-cellbase" tabindex="0">
+<h2>CellBase <span class="lvl">base</span></h2>
+<p>The box every cell in the table sits in. It sets the cell's height, the room either side of it and the line under it, so every cell in the table matches. A page never places it: only <code>Cell</code> and <code>CompactTable</code> do.</p>
+<div class="anat">
+<div class="scroll"><div class="ct"><table><tbody>
+<tr><td class="pad"></td><td style="padding:10px 0 8px"><span>A cell's content sits here: words, a status mark, a code block or a link</span></td><td class="pad"></td></tr>
+</tbody></table></div></div>
+<div class="measure"><span><b>40px</b>tall for a row's cell, 36px for a header's</span><span><b>16px</b>either side (the hatched room)</span><span><b>10px</b>above its content, so content stays level along the row when a neighbour grows</span><span><b>0.75px</b>line under it, dashed inside an opened row</span><span><b>Focus ring</b>inside the box, so a scrolling table never cuts it off</span></div>
+</div>
+<h3>Props</h3>
+<div class="scroll"><table class="props"><thead><tr><th>Prop</th><th>Type</th><th>What it does</th></tr></thead><tbody id="p-base"></tbody></table></div>
+<p style="margin-top:12px">Subplane's CellBase also has a roomier size, tick-box cells and lines between columns, for its other table. This table uses none of them, so they stay behind.</p>
+<div class="next"><button type="button" data-go="cells">Next: Cells →</button></div>
+</section>
+
+<section class="panel" role="tabpanel" id="cells" aria-labelledby="tab-cells" tabindex="0" hidden>
+<h2>Cell <span class="lvl">component</span></h2>
+<p>One value or one control, in a <code>CellBase</code>. Every cell places Subplane's own components, never hand-written markup. A page picks a cell's <code>type</code> from this list and fills in its fields.</p>
+<h3>The cell types</h3>
+<p>The four types the compact table uses today. More can be added later.</p>
+<div class="scroll" id="gallery"></div>
+<h3>Props, by type</h3>
+<div class="scroll"><table class="props"><thead><tr><th>type</th><th>Fields</th><th>What it does</th></tr></thead><tbody id="p-cell"></tbody></table></div>
+<pre style="margin-top:16px" id="t-cell"></pre>
+<h3>The components the cells place</h3>
+<p>These come into the repo with the table, each converted to Vue as its own part.</p>
+<div class="scroll"><table class="props"><thead><tr><th>Component</th><th>Placed by</th><th>What for</th></tr></thead><tbody id="p-uses"></tbody></table></div>
+<p style="margin-top:12px">The chevron that opens a row is a cell too, placing <code>Icon</code>, but the table places it itself, so it is not on this list. To leave a column empty, leave its cell out.</p>
+<div class="next"><button type="button" data-go="rows">Next: Rows →</button></div>
+</section>
+
+<section class="panel" role="tabpanel" id="rows" aria-labelledby="tab-rows" tabindex="0" hidden>
+<h2>Rows</h2>
+<p>A row holds nothing of its own but its cells. A status mark, words, code or a link are all cells. A row is data handed to the table, not a component placed on a page, and is one of three kinds by how deep it sits.</p>
+<div id="kinds"></div>
+<h3>Where the cells go</h3>
+<p>The table places the columns. A row only says which column each cell goes in, by its key, and never sets a column's width or order.</p>
+<div class="scroll"><table class="props"><thead><tr><th>Key</th><th>Width</th><th>What sits there</th></tr></thead><tbody id="p-cols"></tbody></table></div>
+<p style="margin-top:12px">A chevron column is placed only when some row at that level opens. Under a top row whose second-level rows never open, those rows take the second chevron's room too, so their labels start under the first letter of the top row's name.</p>
+<h3>Top row</h3>
+<div class="scroll"><table class="props"><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody id="p-top"></tbody></table></div>
+<h3>Second-level row</h3>
+<div class="scroll"><table class="props"><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody id="p-second"></tbody></table></div>
+<h3>Third-level row</h3>
+<div class="scroll"><table class="props"><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody id="p-third"></tbody></table></div>
+<pre style="margin-top:16px" id="t-rows"></pre>
+<div class="next"><button type="button" data-go="table">Next: Table →</button></div>
+</section>
+
+<section class="panel" role="tabpanel" id="table" aria-labelledby="tab-table" tabindex="0" hidden>
+<h2>CompactTable <span class="lvl">pattern</span></h2>
+<p>What a page places. It takes the rows, places the columns, the chevrons and a <code>Cell</code> for every cell, opens and closes rows, places the lines, and handles the keyboard.</p>
+<p>Click a row with a chevron, or tab into a table and use the keys: up and down move, Home and End go to the first and last row, right opens a row or moves to its link, left closes it or goes to its parent, and Enter or Space opens and closes. Hover a row with a link to see it.</p>
+<div class="examples" id="examples"></div>
+<p class="note">Sample content.</p>
+<h3>Props</h3>
+<div class="scroll"><table class="props"><thead><tr><th>Prop</th><th>Type</th><th>What it does</th></tr></thead><tbody id="p-table"></tbody></table></div>
+<h3>Behaviour and accessibility</h3>
+<p>A table whose rows open is a treegrid in the WAI-ARIA patterns. This page uses React Aria's, as Subplane does. No Vue behaviour library ships one, and in Vue <code>AGENTS.md</code> recommends a plain table with a button on each parent row instead; a team that wants the treegrid writes it by hand to the <a href="https://www.w3.org/WAI/ARIA/apg/patterns/treegrid/">W3C treegrid pattern</a>, with a <a href="https://apg-patterns-examples.pages.dev/patterns/treegrid/vue">Vue version of it</a> as the reference.</p>
+<ul>
+<li>The table has <code>role="treegrid"</code>. A row that opens carries <code>aria-expanded</code>, and every row carries <code>aria-level</code>, <code>aria-posinset</code> and <code>aria-setsize</code>.</li>
+<li>Up and down move between visible rows, and Home and End go to the first and last row. Right opens a row; on a row that is open or never opens, it moves to the row's button link, or to the first row beneath when there is none. Left closes a row or moves to its parent, and from a link back to its row. Enter and Space open and close.</li>
+<li>Closing a row while focus is inside it moves focus to that row. Rows beneath a closed row are removed from the keyboard, not only hidden.</li>
+<li>A disabled row keeps focus but will not open, and says why in a tooltip.</li>
+<li>A button link shows while its row is hovered or has focus, and always on a touch screen. It is always in the page, so a screen reader finds it.</li>
+<li>Under a header, a screen reader reads each cell with the header's word for its column, such as "File, menu-item.tsx".</li>
+<li><a href="https://reka-ui.com/">Reka UI</a> (the Vue port of Radix) sits under <code>Tooltip</code>. Its Tree component is a tree of items, not a table, so it is not used for the rows.</li>
+</ul>
+<div class="next"><button type="button" data-go="using">Next: Using it →</button></div>
+</section>
+
+<section class="panel" role="tabpanel" id="using" aria-labelledby="tab-using" tabindex="0" hidden>
+<h2>Using it</h2>
+<p>In Vue, a page would import <code>CompactTable</code> and give it rows. This places one standard the way the System rules page does, with a failing file under a header.</p>
+<pre id="usage-code"></pre>
+<h3>Every type in one place</h3>
+<p>What an LLM reads to write rows: the cell, the three kinds of row and the table.</p>
+<pre id="t-all"></pre>
+<p style="margin-top:12px">Styling is Tailwind v4. Subplane's values are in <code>source/ds/foundations/foundations.css</code>; a team maps them to its own colours, spacing and type.</p>
+<div class="next"><button type="button" data-go="repo">Next: The repo →</button></div>
+</section>
+
+<section class="panel" role="tabpanel" id="repo" aria-labelledby="tab-repo" tabindex="0" hidden>
+<h2>The repo</h2>
+<p><code>Liam-Cresswell/subplane-parts</code>. Each part gets its own folder, so more can be added over time and one can be copied out alone.</p>
+<pre class="tree">subplane-parts/
+  README.md                one line per part
+  compact-table/
+    README.md              what is here, for a person
+    AGENTS.md              the brief for a coding assistant: study, make the case, then build
+    CLAUDE.md              points Claude Code to AGENTS.md
+    rules.md               the 29 Subplane standards that apply to these parts
+    spec/                  this page; open it with a local web server, e.g. npx serve spec
+      src/                 the agreed shape of the props in React, and the worked examples
+    source/ds/             Subplane's CellBase, Cell, compact table and everything they import, for reference</pre>
+<p>Nothing here is converted to Vue yet: the coding assistant does that at work, once the company's tables and libraries are understood.</p>
+</section>
+</main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ticks=s=>esc(s).replace(/`([^`]+)`/g,'<span class="tag">$1</span>');
+const chev='<svg viewBox="0 0 10 10"><path d="M3.5 1.5 7 5 3.5 8.5"/></svg>';
+const marks={complete:'var(--ok)',attention:'var(--warn)',alert:'var(--bad)','to-do':'var(--todo)',info:'var(--focus)'};
+
+/* One Cell, by its type: what Cell.vue places. */
+function cell(c){
+  if(!c) return '';
+  switch(c.type){
+    case 'text':{
+      const sec=c.tone==='secondary'?' sec':'';
+      return c.wrap?`<span class="wrap${sec}">${ticks(c.label)}</span>`:`<span class="cut${sec}" title="${esc(c.label.replace(/`/g,''))}">${ticks(c.label)}</span>`;
+    }
+    case 'status-mark': return `<span class="st" title="${esc(c.statusMarkLabel)}"><span class="dot" role="img" aria-label="${esc(c.statusMarkLabel)}" style="background:${marks[c.statusMark]}"></span></span>`;
+    case 'code': return `<div class="codecell">${c.code.split('\n').map((l,i)=>`<span class="ln">${i+1}</span>${esc(l)}`).join('\n')}</div>`;
+    case 'button-link': return `<a class="bl" href="${esc(c.href)}" tabindex="-1">${esc(c.label)}<span aria-hidden="true">→</span></a>`;
+    default: return '';
+  }
+}
+
+/* ---------- tabs ---------- */
+const TABS=[['cellbase','CellBase'],['cells','Cells'],['rows','Rows'],['table','Table'],['using','Using it'],['repo','The repo']];
+const tl=document.getElementById('tabs');
+tl.innerHTML=TABS.map(([id,t],i)=>`<button type="button" role="tab" id="tab-${id}" aria-controls="${id}" aria-selected="false" tabindex="-1"><b>${i+1}</b>${t}</button>`).join('');
+const show=(id,focus)=>{
+  if(!TABS.some(t=>t[0]===id)) id=TABS[0][0];
+  TABS.forEach(([t])=>{const on=t===id;document.getElementById(t).hidden=!on;const b=document.getElementById('tab-'+t);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
+  if(focus)document.getElementById('tab-'+id).scrollIntoView({block:'nearest',inline:'nearest'});
+};
+const pick=(id,focus)=>{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);show(id,focus)};
+tl.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)pick(b.getAttribute('aria-controls'))});
+tl.addEventListener('keydown',e=>{const i=TABS.findIndex(([t])=>document.getElementById('tab-'+t)===document.activeElement);if(i<0)return;let j=null;if(e.key==='ArrowRight')j=(i+1)%TABS.length;else if(e.key==='ArrowLeft')j=(i-1+TABS.length)%TABS.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=TABS.length-1;if(j===null)return;e.preventDefault();pick(TABS[j][0],true)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){pick(b.dataset.go);window.scrollTo({top:0})}});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+/* ---------- props tables ---------- */
+const rowsHtml=list=>list.map(([a,b,c])=>`<tr><td><code>${esc(a)}</code></td><td>${b?`<code>${esc(b)}</code>`:''}</td><td>${ticks(c)}</td></tr>`).join('');
+const fill=(id,list)=>{document.getElementById(id).innerHTML=rowsHtml(list)};
+
+fill('p-base',[
+ ['type',"'body' | 'header'",'`body`, the default, is a row\'s cell, 40px tall. `header` is a header\'s cell, 36px tall, in the tertiary ink on the header\'s own fill.'],
+ ['colspan','number?','How many columns the cell covers, as a top row\'s name covers the label and value columns. The table sets it.'],
+ ['default slot','','What the cell holds. Empty keeps the column\'s place.']]);
+
+fill('p-cell',[
+ ['text','label, tone?, wrap?','Words. Backticked words are placed as the inline `Tag`, which is how tags are written. `tone` is `primary`, the default, or `secondary`: use `secondary` for a second-level row\'s `label`, which names the value beside it. `wrap` runs onto more lines; without it, long words are cut and `Tooltip` shows them whole.'],
+ ['status-mark','statusMark, statusMarkLabel','A `StatusMark`. `statusMark` is `complete`, `attention`, `alert`, `to-do` or `info`. `statusMarkLabel` is the words a screen reader reads and the tooltip shows, such as "Passed". Usually in `end`.'],
+ ['code','code, language','A `CodeBlock` with line numbers and no copy button. In a row with no `end` cell, the cell runs to the table\'s edge, and the block fills the cell. `language` is the grammar that colours it: `ts`, `vue`, `html`, `css` or `json`.'],
+ ['button-link','label, href','A tertiary `Button` that is a link to another place in the product. `href` is that place\'s address, as the router takes it. It shows by itself while its row is hovered or has focus. Put it in `end`. An `end` holds one cell, so a row has a status mark or a button link there, not both.']]);
+
+document.getElementById('p-uses').innerHTML=[
+ ['Tag','text','Backticked words, and tags'],
+ ['Tooltip','text, status-mark','Words cut short, and a status mark\'s name'],
+ ['StatusMark','status-mark','Where a row stands'],
+ ['CodeBlock','code','A block of code'],
+ ['Button','button-link','A link to another place in the product'],
+ ['Icon','the chevron','The control that opens a row'],
+ ['Heading','CompactTable','The heading and sentence above the box']
+].map(([a,b,c])=>`<tr><td><code>${a}</code></td><td>${b}</td><td>${c}</td></tr>`).join('');
+
+fill('p-cols',[
+ ['name','label and value together','A top row\'s name.'],
+ ['label','176px','A second- or third-level row\'s first cell.'],
+ ['value','fills the rest','A second- or third-level row\'s second cell. A code block in a row with no `end` cell takes the end column\'s room too.'],
+ ['end','hugs its cell, at the far right','Any row\'s last cell, such as a status mark or a button link.']]);
+
+const opens=[
+ ['defaultOpen','boolean?','Whether the row starts open. Only a row with `rows` takes it.'],
+ ['disabled','boolean?','The row will not open. It needs `disabledReason`.'],
+ ['disabledReason','string?','Why the row will not open, shown in a tooltip. Needed when `disabled` is set.']];
+fill('p-top',[
+ ['id','string','Which row this is, unique among the top rows and with no `/` in it. Never shown.'],
+ ['cells','{ name: Cell, end?: Cell }','The row\'s cells.'],
+ ['rows','SecondRow[]?','The second-level rows, one or more, shown while this row is open. Giving them is what makes the row open.'],
+ ...opens]);
+fill('p-second',[
+ ['id','string','Which row this is, unique among its siblings and with no `/` in it. Never shown.'],
+ ['cells','{ label: Cell, value?: Cell, end?: Cell }','The row\'s cells.'],
+ ['rows','ThirdRow[]?','The third-level rows, one or more, shown while this row is open. Giving them is what makes the row open.'],
+ ['header','{ label?, value?, end? }','Plain words naming the third-level rows\' columns, shown above them while this row is open, on a fill 2% off the table\'s. A screen reader reads each cell beneath with its word.'],
+ ...opens]);
+fill('p-third',[
+ ['id','string','Which row this is, unique among its siblings and with no `/` in it. Never shown.'],
+ ['cells','{ label?: Cell, value?: Cell, end?: Cell }','The row\'s cells, under the header\'s words. A third-level row never opens.']]);
+
+fill('p-table',[
+ ['label','string','The table\'s name. A screen reader reads it, and it shows as the heading above the box unless `hideLabel` is set.'],
+ ['description','string?','A sentence under the heading.'],
+ ['hideLabel','boolean?','Keeps the name for a screen reader but shows no heading.'],
+ ['rows','TopRow[]','The top rows, in order: one or more.'],
+ ['v-model:open','string[]?','The keys of the open rows: a top row by its `id`, a second-level row by `top-id/second-id`. Leave it out and each row keeps its own, starting from `defaultOpen`.']]);
+
+const T_CELL=`type Cell =
+  | { type: 'text'; label: string; tone?: 'primary' | 'secondary'; wrap?: boolean }
+  | { type: 'status-mark'; statusMark: 'complete' | 'attention' | 'alert' | 'to-do' | 'info'; statusMarkLabel: string }
+  | { type: 'code'; code: string; language: 'ts' | 'vue' | 'html' | 'css' | 'json' }
+  | { type: 'button-link'; label: string; href: string }`;
+const T_ROWS=`type Opens = { defaultOpen?: boolean } & ({ disabled?: false } | { disabled: true; disabledReason: string })
+
+type TopRow = Opens & {
+  id: string
+  cells: { name: Cell; end?: Cell }
+  rows?: [SecondRow, ...SecondRow[]]
+}
+type SecondRow = Opens & {
+  id: string
+  cells: { label: Cell; value?: Cell; end?: Cell }
+  rows?: [ThirdRow, ...ThirdRow[]]
+  header?: { label?: string; value?: string; end?: string }
+}
+type ThirdRow = {
+  id: string
+  cells: { label?: Cell; value?: Cell; end?: Cell }
+  // no rows: a fourth level cannot be written
+}`;
+const T_TABLE=`type CompactTableProps = {
+  label: string
+  description?: string
+  hideLabel?: boolean
+  rows: [TopRow, ...TopRow[]]
+}`;
+document.getElementById('t-cell').textContent=T_CELL;
+document.getElementById('t-rows').textContent=T_ROWS;
+document.getElementById('t-all').textContent=T_CELL+'\n\n'+T_ROWS+'\n\n'+T_TABLE;
+
+document.getElementById('usage-code').textContent=`<script setup lang="ts">
+import { CompactTable, type TopRow } from '@/parts/compact-table'
+
+const rows: TopRow[] = [
+  {
+    id: 'states',
+    cells: {
+      name: { type: 'text', label: 'Interaction states use the state names' },
+      end: { type: 'status-mark', statusMark: 'alert', statusMarkLabel: 'Failing' },
+    },
+    rows: [
+      {
+        id: 'description',
+        cells: {
+          label: { type: 'text', label: 'Description', tone: 'secondary' },
+          value: { type: 'text', label: 'A state is written with one of the five state names.', wrap: true },
+        },
+      },
+      {
+        id: 'failing',
+        cells: {
+          label: { type: 'text', label: 'Failing files', tone: 'secondary' },
+          value: { type: 'text', label: '2 files' },
+        },
+        header: { label: 'File', value: 'What is wrong' },
+        rows: [
+          {
+            id: 'menu-item',
+            cells: {
+              label: { type: 'text', label: '\`menu-item.tsx\`' },
+              value: { type: 'text', label: 'Hover is written as \`data-hovered:\`', wrap: true },
+              end: { type: 'button-link', label: 'Open file', href: '/files/menu-item' },
+            },
+          },
+        ],
+      },
+    ],
+  },
+]
+<\/script>
+
+<template>
+  <CompactTable label="Documentation" :rows="rows" />
+</template>`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* Subplane's stylesheet, from source/ds. */
+@import '../../source/ds/index.css';
+@source '../../source/ds/components';
+@source '../../source/ds/lib';
+@source './';
+
+/* The button link shows while its row is hovered or has focus. */
+[data-reveal] { opacity: 0; transition: opacity 0.12s; }
+tr:hover [data-reveal],
+tr[data-hovered] [data-reveal],
+tr:focus-within [data-reveal],
+tr[data-focused] [data-reveal] { opacity: 1; }
+@media (hover: none) { [data-reveal] { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { [data-reveal] { transition: none; } }
+
+/* A header inside a second-level row: a fill 2% off the table's. */
+.nested-head > td { background: light-dark(oklch(98% 0 0), oklch(17.5% 0 0)); }
+
+/* The end column's cell sits at the far right. */
+[data-slot='compact-table'] tr > td:last-child:not([colspan]) { text-align: right; }
+[data-slot='compact-table'] tr > td:last-child > span.flex { justify-content: flex-end; }
