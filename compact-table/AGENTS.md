@@ -8,6 +8,8 @@ You are helping a designer bring a table from Subplane, their own design system,
 
 Stop after job 2 and show the person your report. Do not build anything until they say so.
 
+What we know about the company so far: its design system is built in Vue with Tailwind, and the team writes its own accessibility code, with no behaviour library. You should be running inside the company's repository or have been pointed at it; if you can't see its code, ask for it before anything else.
+
 ## What is in this folder
 
 ```
@@ -41,6 +43,8 @@ Setting aside what moving would cost, would moving the design system from Vue to
 - how much accessibility the library handles for them, and how much they would write and maintain themselves;
 - how much code they would own for the compact table and for the controls they already have.
 
+The cost of moving is a separate decision for the company. Leave it out, beyond one line if something about it stands out.
+
 What we already found about Vue, checked in December 2026:
 
 - No Vue behaviour library builds a table whose rows open. Reka UI (the Vue port of Radix) has a Tree, but it is a list (`role="tree"`), not table rows with cells. Ark UI, Zag.js, Headless UI and TanStack Table have no such table either; TanStack Table gives the data for rows that open but no keyboard or screen reader support. PrimeVue's TreeTable does it, but it comes with PrimeVue's styling and a paid licence for larger companies.
@@ -67,7 +71,7 @@ Rows are data, not components. There are three kinds, by depth, and a row holds 
 
 The table places the columns itself: one 28px chevron column for each level that opens, `label` at 176px, `value` filling the rest, `end` at the far right. A top row's name runs across label and value. A code block in a row with no end cell runs to the table's edge. A `button-link` shows while its row is hovered or has focus, and always on a touch screen.
 
-These are Subplane's cells, made for Subplane. Check which cells the company actually needs, and change, drop or add to them.
+These are Subplane's cells, made for Subplane. Ask the person for the designs of the screens that will use the table, check which cells those need, and change, drop or add to them.
 
 In Vue, unless the person chooses otherwise, build rows that open as a plain `<table>` with a button carrying `aria-expanded` on each parent row, as Carbon does. Accessibility writers report that screen readers handle a treegrid (the arrow-key pattern Subplane uses through React Aria) unreliably, and the plain table is about a third of the code. The full treegrid is the W3C pattern at https://www.w3.org/WAI/ARIA/apg/patterns/treegrid/; a Vue version is at https://apg-patterns-examples.pages.dev/patterns/treegrid/vue.
 
@@ -76,6 +80,6 @@ Map Subplane's values to the company's own colours, spacing and type. Subplane's
 ## Things to know
 
 - **Opening the spec.** It needs a local web server; double-clicking `index.html` will not work. From this folder: `npx serve spec`.
-- **`source/ds/` does not build.** It is Subplane's files copied as they are. Imports starting `@/` mean the root of `source/ds/` (`tsconfig.app.json`). Folders named `bse`, `cmp` and `ptn` hold a component's base, component and pattern (`docs/structure-shape.md`). The libraries and versions Subplane uses are in `package.json`, with what each is for under `designSystem.uses`. The avatar photos were left out.
+- **`source/ds/` does not build.** It is Subplane's files copied as they are. Imports starting `@/` mean the root of `source/ds/` (`tsconfig.app.json`). Folders named `bse`, `cmp` and `ptn` hold a component's base, component and pattern (`docs/structure-shape.md`). The libraries and versions Subplane uses are in `package.json`, with what each is for under `designSystem.uses`; the files its `exports` names are Subplane's own checks and were not copied. The avatar photos were left out.
 - **The spec is a development build of React.** The optimised build crashed on a table with a wide code block; the cause was not found and does not matter for a Vue build.
 - `button-link` and the header inside a second-level row exist only in the prototype in `spec/src/`, not in Subplane yet.
