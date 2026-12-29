@@ -1,0 +1,354 @@
+/* ================================================================
+ * DESIGN SYSTEM — ENTRY
+ *
+ * The stylesheet every app imports. It brings in the design system's
+ * values and classes (`./foundations/foundations.css`, which imports
+ * Tailwind) and the plumbing that is
+ * not a foundation: the font faces, the base element defaults and the
+ * CodeBlock's styles.
+ * ================================================================ */
+
+@import './foundations/foundations.css';
+
+/* ================================================================
+ * FONT FACES
+ *
+ * Geist and Geist Mono, from the fontsource packages' own files, each
+ * face written out here instead of imported so it can carry the three
+ * metric overrides. They move where the font draws inside its line, so
+ * the capitals sit nearer the centre of a line beside an icon, and cut
+ * the line gap so the line is the line-height and nothing more.
+ * Measured on a standard-resolution screen; sizes and line heights are
+ * unchanged.
+ * ================================================================ */
+
+/* geist-cyrillic-ext-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist/files/geist-cyrillic-ext-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  ascent-override: 100%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* geist-cyrillic-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist/files/geist-cyrillic-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  ascent-override: 100%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* geist-vietnamese-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist/files/geist-vietnamese-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+  ascent-override: 100%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* geist-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  ascent-override: 100%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* geist-latin-wght-normal */
+@font-face {
+  font-family: 'Geist Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+  ascent-override: 100%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* geist-mono-cyrillic-ext-wght-normal */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-cyrillic-ext-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  ascent-override: 100%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* geist-mono-cyrillic-wght-normal */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-cyrillic-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  ascent-override: 100%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* geist-mono-symbols2-wght-normal */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-symbols2-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
+  ascent-override: 100%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* geist-mono-vietnamese-wght-normal */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-vietnamese-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1,
+    U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329,
+    U+1EA0-1EF9, U+20AB;
+  ascent-override: 100%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* geist-mono-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-ext-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  ascent-override: 100%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* geist-mono-latin-wght-normal */
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+  ascent-override: 100%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+/* ================================================================
+ * BASE ELEMENT DEFAULTS
+ *
+ * Sets the DS's sans font as the document default so any element
+ * that doesn't apply an explicit typography utility still renders
+ * in Geist rather than the browser-default serif. Our composite
+ * typography utilities (heading-*, body-*, label-*) still set
+ * font-family explicitly and win on specificity.
+ * ================================================================ */
+
+html {
+  font-family: var(--font-sans);
+}
+
+/* ---- Code block styles ----
+ * Targeted styling for CodeBlock (`components/data-display/code-block.tsx`)
+ * — line numbers via CSS counter on the `.line` spans Shiki emits, scoped
+ * to the body's `data-numbered` attribute so a block the reader transfers
+ * whole can drop the gutter, plus a monospace cascade, a `<pre>` held
+ * clear (the block's root supplies the surface, `bg-code`, and neither
+ * Shiki theme's background is read), and the code's colours by mode: Shiki
+ * writes each token's light and dark colour as variables, and the dark
+ * variant picks the dark one. */
+@layer components {
+  [data-slot='code-block-body'] pre.shiki {
+    background-color: transparent !important;
+    margin: 0;
+  }
+  [data-slot='code-block-body'] .shiki,
+  [data-slot='code-block-body'] .shiki span {
+    color: var(--shiki-light);
+    font-style: var(--shiki-light-font-style);
+    font-weight: var(--shiki-light-font-weight);
+    text-decoration: var(--shiki-light-text-decoration);
+    @variant dark {
+      color: var(--shiki-dark);
+      font-style: var(--shiki-dark-font-style);
+      font-weight: var(--shiki-dark-font-weight);
+      text-decoration: var(--shiki-dark-text-decoration);
+    }
+  }
+  [data-slot='code-block-body'] code {
+    counter-reset: code-line;
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  [data-slot='code-block-body'] .line {
+    display: inline-block;
+    width: 100%;
+  }
+  [data-slot='code-block-body'][data-numbered] .line::before {
+    counter-increment: code-line;
+    content: counter(code-line);
+    display: inline-block;
+    width: 1.75rem;
+    margin-right: 1rem;
+    text-align: right;
+    /* The quietest text colour, so the numbers sit behind the code. */
+    color: var(--text-color-tertiary);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* ================================================================
+ * BASE
+ *
+ * Document-level defaults. Sets the default border colour for any
+ * element that opts into a border (so a `border-2` without a colour
+ * resolves to the design system primary stroke), the one focus ring,
+ * and the body's surface + text. No more shadcn-style
+ * aliases — every reference uses the design system's own utility
+ * names.
+ * ================================================================ */
+@layer base {
+  * {
+    @apply border-primary;
+    /* Minimal, Apple-style scrollbars (Firefox / standards). */
+    scrollbar-width: thin;
+    scrollbar-color: var(--background-color-scrollbar) transparent;
+  }
+  body {
+    @apply bg-content text-primary;
+  }
+  /* The one focus ring: whatever holds keyboard focus takes the ring's
+   * line, parted from it by the ring's gap, and sits above its neighbours
+   * so none of them covers it. No component draws focus itself. The line is
+   * half a spacing unit wide and a quarter of one from the element, written
+   * as the foundations file's own focus-whole class writes them. A row of a
+   * menu or list arrowed to while focus stays in a search box holds focus
+   * only in React Aria's mark, so the rule reads that mark on rows too. The
+   * last arm is the inspector's force-state preview, on what could take
+   * focus, rows included. */
+  :focus-visible,
+  :is(
+    [role='menuitem'],
+    [role='menuitemradio'],
+    [role='menuitemcheckbox'],
+    [role='option']
+  )[data-focus-visible],
+  [data-force-state~='focus']
+    :is(
+      a[href],
+      button,
+      input,
+      select,
+      textarea,
+      [tabindex='0'],
+      [role='menuitem'],
+      [role='menuitemradio'],
+      [role='menuitemcheckbox'],
+      [role='option']
+    ) {
+    outline: calc(var(--spacing-unit) * 0.5) solid var(--border-color-focus);
+    outline-offset: calc(var(--spacing-unit) * 0.25);
+    z-index: var(--z-10);
+  }
+  /* After any key, the browser counts a row the pointer focused as keyboard
+   * focus too; React Aria's mark says it is not, so such a row takes no
+   * ring. */
+  :is(
+      [role='menuitem'],
+      [role='menuitemradio'],
+      [role='menuitemcheckbox'],
+      [role='option']
+    ):focus-visible:not([data-focus-visible], [data-force-state~='focus'] *) {
+    outline-style: none;
+  }
+  /* Minimal scrollbars (WebKit/Chromium) — transparent track, a slim
+   * translucent pill thumb painted from `--background-color-scrollbar`
+   * (white-alpha in dark, black-alpha in light) that steps to
+   * `--background-color-scrollbar-hover` under the pointer. The 2px
+   * transparent border + padding-box clip inset the thumb to a pill with
+   * breathing room, rather than a full-width bar. */
+  ::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--background-color-scrollbar);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--background-color-scrollbar-hover);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}

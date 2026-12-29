@@ -1,0 +1,1328 @@
+/* foundations.css: Base, the raw values, then Classes, what a component places, then States, when it takes them. */
+
+@import 'tailwindcss';
+
+@theme {
+  --*: initial;
+}
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+/* ==== Base ==== */
+
+/* ---- Colour ---- */
+:root {
+  /* Red */
+  --red-1: light-dark(oklch(99.34% 0.0032 17.2), oklch(18.66% 0.0117 18.3));
+  --red-2: light-dark(oklch(96.86% 0.0154 27.3), oklch(23.37% 0.0375 12));
+  --red-3: light-dark(oklch(91.88% 0.0415 21.6), oklch(27.04% 0.0701 10.9));
+  --red-4: light-dark(oklch(89.31% 0.0558 22.3), oklch(30% 0.0801 11.9));
+  --red-5: light-dark(oklch(86.17% 0.0744 22.8), oklch(33.08% 0.091 13));
+  --red-6: light-dark(oklch(82.32% 0.0987 24), oklch(36.79% 0.1039 14.1));
+  --red-7: light-dark(oklch(77.45% 0.1303 25), oklch(42.03% 0.1207 16.7));
+  --red-8: light-dark(oklch(71.01% 0.171 26.5), oklch(48.94% 0.1446 19.2));
+  --red-9: light-dark(oklch(60.58% 0.2349 29.2), oklch(55.09% 0.1647 21.4));
+  --red-10: light-dark(oklch(57.18% 0.2205 28.7), oklch(63.1% 0.1369 19));
+  --red-11: light-dark(oklch(44% 0.1648 26.9), oklch(80.59% 0.0756 12.7));
+  --red-12: light-dark(oklch(33.9% 0.1196 22.7), oklch(90.21% 0.0448 4.2));
+
+  /* Orange */
+  --orange-1: light-dark(oklch(99.16% 0.0017 67.8), oklch(18.76% 0.0085 84.6));
+  --orange-2: light-dark(oklch(96.82% 0.0214 76.5), oklch(24.54% 0.0305 81));
+  --orange-3: light-dark(oklch(92.64% 0.054 78), oklch(29.19% 0.0475 80.5));
+  --orange-4: light-dark(oklch(90.26% 0.0663 77.2), oklch(32.37% 0.0556 78.8));
+  --orange-5: light-dark(oklch(87.79% 0.0796 75.1), oklch(36.08% 0.0645 79.8));
+  --orange-6: light-dark(oklch(84.78% 0.0963 74), oklch(40.65% 0.0754 79.3));
+  --orange-7: light-dark(oklch(80.9% 0.1159 71.9), oklch(46.85% 0.0903 77.8));
+  --orange-8: light-dark(oklch(76.5% 0.139 69.4), oklch(54.73% 0.1094 77.1));
+  --orange-9: light-dark(oklch(72.49% 0.1599 67.3), oklch(68.31% 0.1424 74.6));
+  --orange-10: light-dark(oklch(67.27% 0.1468 66.8), oklch(74.07% 0.1201 76.3));
+  --orange-11: light-dark(oklch(48.02% 0.0968 66), oklch(85.52% 0.0755 81.1));
+  --orange-12: light-dark(oklch(35.03% 0.0578 65.8), oklch(92.42% 0.042 82.5));
+
+  /* Yellow */
+  --yellow-1: light-dark(oklch(99.29% 0.0053 106.5), oklch(18.21% 0.0139 94));
+  --yellow-2: light-dark(oklch(98.76% 0.0249 101.9), oklch(20.95% 0.0174 91.8));
+  --yellow-3: light-dark(oklch(97.35% 0.0838 104.2), oklch(26.09% 0.0472 90.3));
+  --yellow-4: light-dark(oklch(95.34% 0.1169 102.1), oklch(29.29% 0.06 93.8));
+  --yellow-5: light-dark(oklch(92.47% 0.141 98.1), oklch(33.46% 0.0685 92.5));
+  --yellow-6: light-dark(oklch(88.11% 0.134 95.3), oklch(38.49% 0.0776 92.9));
+  --yellow-7: light-dark(oklch(83.51% 0.1204 92.8), oklch(45.2% 0.0809 92));
+  --yellow-8: light-dark(oklch(76.57% 0.1372 89.7), oklch(53.49% 0.0947 89.4));
+  --yellow-9: oklch(91.76% 0.1838 100.9);
+  --yellow-10: light-dark(
+    oklch(89.67% 0.1851 97.4),
+    oklch(97.11% 0.1819 109.4)
+  );
+  --yellow-11: light-dark(
+    oklch(56.91% 0.1192 76.8),
+    oklch(90.01% 0.1664 101.7)
+  );
+  --yellow-12: light-dark(
+    oklch(35.78% 0.0461 86.9),
+    oklch(94.15% 0.0748 101.1)
+  );
+
+  /* Green */
+  --green-1: light-dark(oklch(99.42% 0.0041 157.2), oklch(18.73% 0.0123 167));
+  --green-2: light-dark(oklch(97.04% 0.0183 150.6), oklch(24.3% 0.0267 161.8));
+  --green-3: light-dark(oklch(93.88% 0.0437 154.6), oklch(28.37% 0.0484 159.2));
+  --green-4: light-dark(oklch(91.31% 0.0562 154.6), oklch(31.37% 0.0579 158.5));
+  --green-5: light-dark(oklch(88.15% 0.0688 154.5), oklch(34.62% 0.0679 158.6));
+  --green-6: light-dark(oklch(84.13% 0.0853 155.2), oklch(38.08% 0.08 157.2));
+  --green-7: light-dark(oklch(79.17% 0.1084 155.4), oklch(41.84% 0.0909 157));
+  --green-8: light-dark(oklch(72.87% 0.1348 155.4), oklch(46.07% 0.1047 156.4));
+  --green-9: light-dark(oklch(67.31% 0.1596 155.6), oklch(53.73% 0.1293 155));
+  --green-10: light-dark(
+    oklch(62.26% 0.1454 156.4),
+    oklch(61.91% 0.1213 155.1)
+  );
+  --green-11: light-dark(
+    oklch(44.43% 0.0932 159.6),
+    oklch(81.58% 0.1035 155.4)
+  );
+  --green-12: light-dark(oklch(32.3% 0.0534 161.8), oklch(90.45% 0.0802 155.5));
+
+  /* Teal */
+  --teal-1: light-dark(oklch(99.37% 0.0044 179.7), oklch(18.72% 0.0122 186.7));
+  --teal-2: light-dark(oklch(98.15% 0.0088 179.6), oklch(21.55% 0.0159 189));
+  --teal-3: light-dark(oklch(96.03% 0.0259 181.9), oklch(27.25% 0.0377 186.8));
+  --teal-4: light-dark(oklch(93.4% 0.0421 179.8), oklch(31.78% 0.0543 187.3));
+  --teal-5: light-dark(oklch(89.95% 0.0531 181.5), oklch(36.33% 0.0601 186.6));
+  --teal-6: light-dark(oklch(85.58% 0.0643 181.2), oklch(41.44% 0.0655 184.7));
+  --teal-7: light-dark(oklch(79.64% 0.076 183), oklch(47.31% 0.0737 185));
+  --teal-8: light-dark(oklch(72.14% 0.0974 183.3), oklch(53.74% 0.0861 183.5));
+  --teal-9: oklch(64.91% 0.1136 182);
+  --teal-10: light-dark(oklch(61.93% 0.1094 181.3), oklch(68.8% 0.1228 180.3));
+  --teal-11: light-dark(oklch(55.21% 0.101 178.8), oklch(78.86% 0.1467 175.7));
+  --teal-12: light-dark(oklch(32.72% 0.0507 185), oklch(90.51% 0.0721 175.1));
+
+  /* Cyan */
+  --cyan-1: light-dark(oklch(99.21% 0.0035 219.5), oklch(19.17% 0.0178 222.8));
+  --cyan-2: light-dark(oklch(97.94% 0.0086 205.9), oklch(21.4% 0.0186 227.9));
+  --cyan-3: light-dark(oklch(95.86% 0.0263 202.6), oklch(27.33% 0.0434 220.4));
+  --cyan-4: light-dark(oklch(93.21% 0.0409 206), oklch(31.64% 0.0593 223.7));
+  --cyan-5: light-dark(oklch(90.04% 0.0539 206.4), oklch(36.26% 0.068 223.7));
+  --cyan-6: light-dark(oklch(85.79% 0.0659 208.1), oklch(41.35% 0.0747 221.5));
+  --cyan-7: light-dark(oklch(80.45% 0.0816 209.7), oklch(47.77% 0.0827 221.6));
+  --cyan-8: light-dark(oklch(72.76% 0.1102 211.9), oklch(55.66% 0.0985 221.1));
+  --cyan-9: oklch(66% 0.1217 221.7);
+  --cyan-10: light-dark(oklch(62.7% 0.1143 221.5), oklch(69.88% 0.1195 218.9));
+  --cyan-11: light-dark(oklch(54.7% 0.0966 220.8), oklch(78.54% 0.1158 213.8));
+  --cyan-12: light-dark(oklch(33.14% 0.0527 218.8), oklch(90.95% 0.0569 211.5));
+
+  /* Blue */
+  --blue-1: light-dark(oklch(99.31% 0.0034 247.9), oklch(19.36% 0.0255 256.5));
+  --blue-2: light-dark(oklch(98.2% 0.0092 242.8), oklch(21.29% 0.0303 261.3));
+  --blue-3: light-dark(oklch(95.97% 0.0201 238.7), oklch(27.45% 0.0663 253.9));
+  --blue-4: light-dark(oklch(93.81% 0.035 234.8), oklch(32.01% 0.0968 252.3));
+  --blue-5: light-dark(oklch(90.51% 0.0513 240.3), oklch(36.71% 0.1059 250.7));
+  --blue-6: light-dark(oklch(86.33% 0.0682 243.3), oklch(41.6% 0.1133 252));
+  --blue-7: light-dark(oklch(80.98% 0.0887 243.1), oklch(47.41% 0.1219 253.1));
+  --blue-8: light-dark(oklch(73.36% 0.1214 243.1), oklch(54.06% 0.1395 253.2));
+  --blue-9: oklch(64.929% 0.19304 251.78);
+  --blue-10: light-dark(oklch(62.23% 0.1831 251.7), oklch(68.84% 0.1693 251.4));
+  --blue-11: light-dark(oklch(55.58% 0.1622 252.2), oklch(76.42% 0.1257 249.5));
+  --blue-12: light-dark(oklch(32.4% 0.0964 258.8), oklch(90.71% 0.051 238.4));
+
+  /* Indigo */
+  --indigo-1: light-dark(
+    oklch(99.39% 0.0029 264.5),
+    oklch(19.47% 0.0225 276.1)
+  );
+  --indigo-2: light-dark(
+    oklch(96.93% 0.0144 264.5),
+    oklch(24.46% 0.0419 278.9)
+  );
+  --indigo-3: light-dark(
+    oklch(93.22% 0.0328 256.8),
+    oklch(28.69% 0.0727 275.5)
+  );
+  --indigo-4: light-dark(oklch(90.1% 0.0483 258), oklch(31.91% 0.0848 275.2));
+  --indigo-5: light-dark(oklch(86.45% 0.0667 259.6), oklch(35.42% 0.0963 275));
+  --indigo-6: light-dark(oklch(81.84% 0.089 262.7), oklch(39% 0.1105 274.9));
+  --indigo-7: light-dark(oklch(75.94% 0.1175 265.5), oklch(43.2% 0.1256 274.3));
+  --indigo-8: light-dark(oklch(68.67% 0.154 269.7), oklch(47.86% 0.1444 274));
+  --indigo-9: light-dark(oklch(60.71% 0.1923 273.6), oklch(55.8% 0.1726 273.4));
+  --indigo-10: light-dark(
+    oklch(56.92% 0.1785 274.2),
+    oklch(63.72% 0.1438 270.7)
+  );
+  --indigo-11: light-dark(
+    oklch(42.45% 0.1292 277.2),
+    oklch(81.06% 0.0788 264.7)
+  );
+  --indigo-12: light-dark(
+    oklch(32.35% 0.0962 280.4),
+    oklch(90.78% 0.0448 258.8)
+  );
+
+  /* Purple */
+  --purple-1: light-dark(
+    oklch(99.32% 0.0034 325.6),
+    oklch(19.13% 0.0225 315.6)
+  );
+  --purple-2: light-dark(
+    oklch(98.12% 0.0101 311.2),
+    oklch(21.37% 0.0299 313.1)
+  );
+  --purple-3: light-dark(
+    oklch(95.88% 0.0249 311.7),
+    oklch(26.77% 0.0612 312.6)
+  );
+  --purple-4: light-dark(
+    oklch(93.33% 0.0386 312.7),
+    oklch(30.88% 0.0818 310.8)
+  );
+  --purple-5: light-dark(oklch(90.12% 0.0534 311.2), oklch(34.47% 0.092 310.5));
+  --purple-6: light-dark(
+    oklch(85.92% 0.0718 311.1),
+    oklch(38.87% 0.0964 309.5)
+  );
+  --purple-7: light-dark(
+    oklch(80.43% 0.0918 309.7),
+    oklch(44.86% 0.1079 308.6)
+  );
+  --purple-8: light-dark(oklch(73.31% 0.1225 308), oklch(54.12% 0.1326 307.6));
+  --purple-9: oklch(55.56% 0.1829 305.9);
+  --purple-10: light-dark(
+    oklch(52.46% 0.1755 305.4),
+    oklch(59.55% 0.1768 306.5)
+  );
+  --purple-11: light-dark(
+    oklch(51.68% 0.1733 305.9),
+    oklch(78.07% 0.1452 307.7)
+  );
+  --purple-12: light-dark(oklch(32.22% 0.1102 303.8), oklch(91.07% 0.0487 311));
+
+  /* Neutral */
+  --neutral-000: oklch(0% 0 0);
+  --neutral-015-5: oklch(15.5% 0 0);
+  --neutral-018: oklch(18% 0 0);
+  --neutral-018-5: oklch(18.5% 0 0);
+  --neutral-019-5: oklch(19.5% 0 0);
+  --neutral-020: oklch(20% 0 0);
+  --neutral-021-5: oklch(21.5% 0 0);
+  --neutral-022: oklch(22% 0 0);
+  --neutral-024: oklch(24% 0 0);
+  --neutral-027: oklch(27% 0 0);
+  --neutral-030: oklch(30% 0 0);
+  --neutral-037: oklch(37% 0 0);
+  --neutral-039: oklch(39% 0 0);
+  --neutral-044: oklch(44% 0 0);
+  --neutral-054: oklch(54% 0 0);
+  --neutral-060: oklch(60% 0 0);
+  --neutral-072: oklch(72% 0 0);
+  --neutral-080: oklch(80% 0 0);
+  --neutral-086: oklch(86% 0 0);
+  --neutral-089: oklch(89% 0 0);
+  --neutral-090: oklch(90% 0 0);
+  --neutral-093: oklch(93% 0 0);
+  --neutral-094: oklch(94% 0 0);
+  --neutral-095: oklch(95% 0 0);
+  --neutral-096: oklch(96% 0 0);
+  --neutral-097-5: oklch(97.5% 0 0);
+  --neutral-098: oklch(98% 0 0);
+  --neutral-099: oklch(99% 0 0);
+  --neutral-100: oklch(100% 0 0);
+
+  /* Assets */
+  --jira-1: light-dark(oklch(62.79% 0.202 257.4), oklch(90% 0 0));
+  --jira-2: light-dark(oklch(48.02% 0.2012 260.5), oklch(74% 0 0));
+  --slack-1: light-dark(oklch(58.8% 0.2216 11.5), oklch(90% 0 0));
+  --slack-2: light-dark(oklch(76.8% 0.1305 223.2), oklch(74% 0 0));
+  --slack-3: light-dark(oklch(69.11% 0.1422 160.2), oklch(60% 0 0));
+  --slack-4: light-dark(oklch(79.66% 0.1517 82.7), oklch(50% 0 0));
+  --github-1: light-dark(oklch(27.85% 0.0132 253), oklch(90% 0 0));
+  --gitlab-1: light-dark(oklch(61.12% 0.1999 32), oklch(90% 0 0));
+  --gitlab-2: light-dark(oklch(70.17% 0.1913 43), oklch(74% 0 0));
+  --gitlab-3: light-dark(oklch(78.66% 0.1624 68.5), oklch(60% 0 0));
+  --claude-1: light-dark(oklch(67.24% 0.1308 38.8), oklch(90% 0 0));
+  --cursor-1: light-dark(oklch(20.5% 0 0), oklch(90% 0 0));
+  --react-1: light-dark(oklch(83.2% 0.1167 218.7), oklch(90% 0 0));
+
+  /* Alpha */
+  --alpha-black-0: oklch(10.83% 0.007 260 / 0);
+  --alpha-black-4: oklch(10.83% 0.007 260 / 0.04);
+  --alpha-black-5: oklch(10.83% 0.007 260 / 0.05);
+  --alpha-black-6: oklch(10.83% 0.007 260 / 0.06);
+  --alpha-black-15: oklch(10.83% 0.007 260 / 0.15);
+  --alpha-black-25: oklch(10.83% 0.007 260 / 0.25);
+  --alpha-black-30: oklch(10.83% 0.007 260 / 0.3);
+  --alpha-black-50: oklch(10.83% 0.007 260 / 0.5);
+  --alpha-white-4: oklch(100% 0 0 / 0.04);
+  --alpha-white-5: oklch(100% 0 0 / 0.05);
+  --alpha-white-6: oklch(100% 0 0 / 0.06);
+  --alpha-white-15: oklch(100% 0 0 / 0.15);
+  --alpha-white-25: oklch(100% 0 0 / 0.25);
+  --alpha-white-30: oklch(100% 0 0 / 0.3);
+  --alpha-white-50: oklch(100% 0 0 / 0.5);
+}
+
+/* ---- Type ---- */
+:root {
+  /* Font family */
+  --font-sans: 'Geist Variable', sans-serif;
+  --font-mono: 'Geist Mono Variable', monospace;
+
+  /* Font size */
+  --font-size-11: 11px;
+  --font-size-12: 12px;
+  --font-size-13: 13px;
+  --font-size-14: 14px;
+  --font-size-15: 15px;
+  --font-size-16: 16px;
+  --font-size-20: 20px;
+
+  /* Line height */
+  --line-height-15: 15px;
+  --line-height-16: 16px;
+  --line-height-18: 18px;
+  --line-height-20: 20px;
+  --line-height-22: 22px;
+  --line-height-24: 24px;
+
+  /* Font weight */
+  --font-weight-400: 400;
+  --font-weight-425: 425;
+  --font-weight-450: 450;
+  --font-weight-475: 475;
+  --font-weight-500: 500;
+  --font-weight-550: 550;
+}
+
+/* ---- Spacing ---- */
+:root {
+  /* Spacing unit */
+  --spacing-unit: 4px;
+}
+
+/* ---- Effects ---- */
+:root {
+  /* Opacity */
+  --opacity-0: 0%;
+  --opacity-10: 10%;
+  --opacity-20: 20%;
+  --opacity-30: 30%;
+  --opacity-40: 40%;
+  --opacity-50: 50%;
+  --opacity-60: 60%;
+  --opacity-70: 70%;
+  --opacity-80: 80%;
+  --opacity-90: 90%;
+  --opacity-100: 100%;
+
+  /* Shadow */
+  --shadow-x-0: 0px;
+  --shadow-y-1: 1px;
+  --shadow-y-4: 4px;
+  --shadow-y-6: 6px;
+  --shadow-y-8: 8px;
+  --shadow-y-10: 10px;
+  --shadow-y-12: 12px;
+  --shadow-y-16: 16px;
+  --shadow-blur-2: 2px;
+  --shadow-blur-12: 12px;
+  --shadow-blur-16: 16px;
+  --shadow-blur-24: 24px;
+  --shadow-blur-32: 32px;
+  --shadow-blur-36: 36px;
+  --shadow-blur-40: 40px;
+  --shadow-spread--6: -6px;
+  --shadow-spread--4: -4px;
+  --shadow-spread--2: -2px;
+  --shadow-spread--1: -1px;
+}
+
+/* ---- Layout ---- */
+:root {
+  /* Z-index */
+  --z-0: 0;
+  --z-5: 5;
+  --z-10: 10;
+  --z-15: 15;
+  --z-20: 20;
+  --z-25: 25;
+  --z-30: 30;
+  --z-35: 35;
+  --z-40: 40;
+  --z-45: 45;
+  --z-50: 50;
+  --z-55: 55;
+  --z-60: 60;
+  --z-65: 65;
+  --z-70: 70;
+  --z-75: 75;
+  --z-80: 80;
+  --z-85: 85;
+  --z-90: 90;
+  --z-95: 95;
+  --z-100: 100;
+}
+
+/* ---- Motion ---- */
+:root {
+  /* Duration */
+  --duration-150: 150ms;
+  --duration-200: 200ms;
+  --duration-300: 300ms;
+  --duration-1000: 1000ms;
+  --duration-1800: 1800ms;
+  --duration-2000: 2000ms;
+
+  /* Easing curve */
+  --curve-linear: linear;
+  --curve-in: cubic-bezier(0.4, 0, 1, 1);
+  --curve-out: cubic-bezier(0, 0, 0.2, 1);
+  --curve-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --curve-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ==== Classes ==== */
+
+/* ---- Colour ---- */
+/* The colours an element takes, picked by what is coloured and the job it does. */
+
+/* Text
+ * The colour of words, for any text, picked by how much it should stand out or the state it reports. */
+@theme static {
+  /** Use to colour headings, body copy and any words that must be read in full, so the main content reads first. */
+  --text-color-primary: light-dark(var(--neutral-019-5), var(--neutral-096));
+  /** Use to colour supporting words beside main content, such as descriptions, labels and metadata, so they sit a step below the main words. */
+  --text-color-secondary: light-dark(var(--neutral-039), var(--neutral-072));
+  /** Use to colour placeholders, captions and notes that add to content, so these can be skipped without missing anything. */
+  --text-color-tertiary: light-dark(var(--neutral-054), var(--neutral-060));
+  /** Use to colour words that carry the brand, such as a link, to show the words lead somewhere. */
+  --text-color-brand: light-dark(var(--neutral-019-5), var(--neutral-098));
+  /** Use to colour words on an inverse fill, such as a tooltip or a primary button, so they stay legible against it. Not for a strong status fill; use text-neutral. */
+  --text-color-inverse: light-dark(var(--neutral-100), var(--neutral-020));
+  /** Use to colour words that keep one colour, such as on a strong status fill, so they stay legible on that fill. Not for an inverse fill; use text-inverse. */
+  --text-color-neutral: var(--neutral-100);
+  /** Use to colour text for something complete, healthy or passing, or a success status, to signal that nothing more is needed. */
+  --text-color-success: var(--green-11);
+  /** Use to colour text for something that needs attention, or a warning status, so it draws attention. Not for danger; use text-danger. */
+  --text-color-warning: var(--orange-11);
+  /** Use to colour text for something failed or in error, an error status, or an action that can't be undone, to signal a stop. Not for warning; use text-warning. */
+  --text-color-danger: var(--red-11);
+  /** Use to colour text for something new to see, with no judgement, to make it noticeable without urgency. */
+  --text-color-info: var(--indigo-11);
+}
+
+/* Background
+ * The fill behind an element, for surfaces, controls and status marks, picked by the job of the surface. */
+@theme static {
+  /** Use to fill a surface that needs its own ground, such as a card or a table, to group what it holds as one piece. */
+  --background-color-primary: light-dark(
+    var(--neutral-100),
+    var(--neutral-015-5)
+  );
+  /** Use to fill a section one step up from the default fill, such as a dialog's footer band or a drawer's body, to set it apart from what surrounds it. */
+  --background-color-secondary: light-dark(
+    var(--neutral-097-5),
+    var(--neutral-021-5)
+  );
+  /** Use to fill small marks two steps up from the default fill, such as a tag, a chip, an avatar or a progress track, so each mark stands out. */
+  --background-color-tertiary: light-dark(
+    var(--neutral-096),
+    var(--neutral-024)
+  );
+  /** Use to fill the strongest brand surface, such as a primary button, a checked box or radio, or a progress fill, to mark what matters most. */
+  --background-color-brand-strong: light-dark(
+    var(--neutral-022),
+    var(--neutral-098)
+  );
+  /** Use to fill a drop area under something dragged, or text being renamed or matched by search, to show where the action lands. */
+  --background-color-focus: var(--blue-3);
+  /** Use to fill a secondary button, the chosen segment or the open tab, to show each can be pressed, or a zoom readout among buttons, to match them. Not for a primary button; use bg-brand-strong. */
+  --background-color-button: light-dark(
+    var(--neutral-100),
+    var(--neutral-018-5)
+  );
+  /** Use to fill a block of code, its file name strip and its line numbers, to set code apart from text. */
+  --background-color-code: light-dark(
+    var(--neutral-097-5),
+    var(--neutral-018-5)
+  );
+  /** Use to fill the one ground across the whole screen, under the page, the canvas and the tab bar, so every surface sits on it. */
+  --background-color-content: light-dark(
+    var(--neutral-100),
+    var(--neutral-015-5)
+  );
+  /** Use to fill a field that takes typing or a pick, to show where to type or pick. */
+  --background-color-input: light-dark(
+    var(--neutral-100),
+    var(--neutral-015-5)
+  );
+  /** Use to fill something that must stand out sharply from the page, such as a tooltip, so it is noticed at once. */
+  --background-color-inverse: light-dark(
+    var(--neutral-022),
+    var(--neutral-098)
+  );
+  /** Use to fill a moving part that keeps one colour, such as a switch's knob on its track, so it stays visible as it moves. */
+  --background-color-neutral: light-dark(
+    var(--neutral-100),
+    var(--neutral-098)
+  );
+  /** Use to fill a panel or a layer that opens above the page, such as a modal, a drawer or a toast, to show it sits on top. */
+  --background-color-panel: light-dark(
+    var(--neutral-099),
+    var(--neutral-018-5)
+  );
+  /** Use to fill the floor of anything cut into its surface, such as the track behind a set of segments, to show it sits lower. */
+  --background-color-sunken: light-dark(
+    var(--neutral-100),
+    var(--neutral-015-5)
+  );
+  /** Use to mark something complete, healthy or passing, or a success status, such as a status dot, to signal that nothing more is needed. */
+  --background-color-success-strong: var(--green-9);
+  /** Use to tint something complete, healthy or passing, or a success status, such as a tag or banner, to signal that nothing more is needed. */
+  --background-color-success-weak: var(--green-2);
+  /** Use to mark something that needs attention, or a warning status, such as a status dot, so it draws attention. Not for danger; use bg-danger-strong. */
+  --background-color-warning-strong: var(--orange-9);
+  /** Use to tint something that needs attention, or a warning status, such as a tag or banner, so it draws attention. Not for danger; use bg-danger-weak. */
+  --background-color-warning-weak: var(--orange-2);
+  /** Use to mark something failed or in error, an error status, or an action that can't be undone, to signal a stop. Not for warning; use bg-warning-strong. Not for hover; use bg-danger-strong-hover. */
+  --background-color-danger-strong: var(--red-9);
+  /** Use to fill an action that can't be undone while it is under the pointer, to show a press will act. Not for one at rest; use bg-danger-strong. */
+  --background-color-danger-strong-hover: var(--red-10);
+  /** Use to tint something failed or in error, an error status, or an action that can't be undone, such as a tag or banner, to signal a stop. Not for warning; use bg-warning-weak. */
+  --background-color-danger-weak: var(--red-2);
+  /** Use to mark something new to see, with no judgement, such as a status dot, to make it noticeable without urgency. */
+  --background-color-info-strong: var(--indigo-9);
+  /** Use to tint something new to see, with no judgement, such as a tag or banner, to make it noticeable without urgency. */
+  --background-color-info-weak: var(--indigo-2);
+  /** Use to fill an element with nothing, such as the text area inside a field, so the fill of what holds it shows through. */
+  --background-color-transparent: var(--alpha-black-0);
+  /** Use to fill a scrollbar's grip at rest, to show how far an area scrolls. Not for a grip under the pointer; use bg-scrollbar-hover. */
+  --background-color-scrollbar: light-dark(
+    var(--alpha-black-25),
+    var(--alpha-white-25)
+  );
+  /** Use to fill a scrollbar's grip under the pointer, to show it can be dragged. */
+  --background-color-scrollbar-hover: light-dark(
+    var(--alpha-black-30),
+    var(--alpha-white-30)
+  );
+}
+
+/* Border
+ * The colour of an element's edge or a dividing line, for frames, dividers and status edges. */
+@theme static {
+  /** Use to edge cards, panels, table lines and field frames by default, to show where each one ends. */
+  --border-color-primary: light-dark(var(--neutral-093), var(--neutral-024));
+  /** Use to edge something with a step more weight, such as a field while hovered or open, or a tree's guide lines, to show it responds. */
+  --border-color-secondary: light-dark(var(--neutral-089), var(--neutral-027));
+  /** Use to edge with the strongest plain line, such as an unchecked box or radio, so the control is easy to find. */
+  --border-color-tertiary: light-dark(var(--neutral-086), var(--neutral-037));
+  /** Use to edge the chosen item, such as the current tab's line or a selected card's frame, to mark what is chosen. */
+  --border-color-brand: light-dark(var(--neutral-019-5), var(--neutral-098));
+  /** Use to edge what holds keyboard focus, where a dragged item lands and a drop area, to show where focus or a drop lands. */
+  --border-color-focus: var(--blue-11);
+  /** Use to edge something complete, healthy or passing, or a success status, such as a banner, to signal that nothing more is needed. */
+  --border-color-success-weak: var(--green-3);
+  /** Use to edge something that needs attention, or a warning status, such as a banner, so it draws attention. Not for danger; use border-danger-weak. */
+  --border-color-warning-weak: var(--orange-3);
+  /** Use to edge a field that holds something failed or in error, to point to what needs fixing. */
+  --border-color-danger-strong: var(--red-9);
+  /** Use to edge something failed or in error, an error status, or an action that can't be undone, such as a banner, to signal a stop. Not for warning; use border-warning-weak. */
+  --border-color-danger-weak: var(--red-3);
+  /** Use to edge something new to see, with no judgement, such as a banner, to make it noticeable without urgency. */
+  --border-color-info-weak: var(--indigo-3);
+  /** Use to edge a look that shows no line while keeping the line's space, so nothing shifts between looks. */
+  --border-color-transparent: var(--alpha-black-0);
+}
+
+/* Icon
+ * The colour of a glyph, for every icon, matching the words beside it or the state it shows. */
+@theme static {
+  /** Use to colour icons that must read clearly beside main words, so they are clear at a glance. */
+  --icon-color-primary: light-dark(var(--neutral-019-5), var(--neutral-096));
+  /** Use to colour icons beside supporting words, labels or secondary controls, so each reads as supporting. */
+  --icon-color-secondary: light-dark(var(--neutral-039), var(--neutral-072));
+  /** Use to colour quiet or decorative icons that add to content, so they recede behind the content. */
+  --icon-color-tertiary: light-dark(var(--neutral-054), var(--neutral-060));
+  /** Use to colour icons that carry the brand, such as the arrow on a sorted column, to show what is active. */
+  --icon-color-brand: light-dark(var(--neutral-019-5), var(--neutral-098));
+  /** Use to colour icons on an inverse fill, such as a primary button, so they stay visible against it. Not for a strong status fill; use icon-neutral. */
+  --icon-color-inverse: light-dark(var(--neutral-100), var(--neutral-020));
+  /** Use to colour icons that keep one colour, such as on a strong status fill, so they stay visible on that fill. Not for an inverse fill; use icon-inverse. */
+  --icon-color-neutral: var(--neutral-100);
+  /** Use to colour icons for something complete, healthy or passing, or a success status, to signal that nothing more is needed. */
+  --icon-color-success: var(--green-11);
+  /** Use to colour icons for something that needs attention, or a warning status, so it draws attention. Not for danger; use icon-danger. */
+  --icon-color-warning: var(--orange-11);
+  /** Use to colour icons for something failed or in error, an error status, or an action that can't be undone, to signal a stop. Not for warning; use icon-warning. */
+  --icon-color-danger: var(--red-11);
+  /** Use to colour icons for something new to see, with no judgement, to make it noticeable without urgency. */
+  --icon-color-info: var(--indigo-11);
+}
+@utility icon-* {
+  color: --value(--icon-color-*);
+}
+
+/* Overlay
+ * A see-through wash over an element's own fill, for hover, selection and the dimming behind a layer. */
+@theme static {
+  /** Use to tint anything under the pointer, such as a row, a tab or a card, to show what a press would reach. */
+  --overlay-color-hover: light-dark(var(--alpha-black-4), var(--alpha-white-4));
+  /** Use to tint an inverse or brand fill under the pointer, such as a primary button, to show what a press would reach. */
+  --overlay-color-hover-inverse: light-dark(
+    var(--alpha-white-4),
+    var(--alpha-black-4)
+  );
+  /** Use to dim the screen behind an overlay, such as a drawer, a modal or the command menu, to keep attention on the overlay. */
+  --overlay-color-scrim: var(--alpha-black-50);
+  /** Use to tint the chosen item, such as the current menu row or a selected table row, to show which one is picked. */
+  --overlay-color-selected: light-dark(
+    var(--alpha-black-5),
+    var(--alpha-white-5)
+  );
+}
+@utility overlay-* {
+  background-image: linear-gradient(
+    --value(--overlay-color-*),
+    --value(--overlay-color-*)
+  );
+}
+
+/* Logo
+ * The colours inside a brand's mark, used only to paint that brand's logo. */
+@theme static {
+  /** Use to fill the Claude mark. */
+  --logo-color-claude-1: var(--claude-1);
+  /** Use to fill the Cursor mark. */
+  --logo-color-cursor-1: var(--cursor-1);
+  /** Use to fill the GitHub mark. */
+  --logo-color-github-1: var(--github-1);
+  /** Use to fill the first colour of the GitLab mark. */
+  --logo-color-gitlab-1: var(--gitlab-1);
+  /** Use to fill the second colour of the GitLab mark. */
+  --logo-color-gitlab-2: var(--gitlab-2);
+  /** Use to fill the third colour of the GitLab mark. */
+  --logo-color-gitlab-3: var(--gitlab-3);
+  /** Use to fill the first colour of the Jira mark. */
+  --logo-color-jira-1: var(--jira-1);
+  /** Use to fill the second colour of the Jira mark. */
+  --logo-color-jira-2: var(--jira-2);
+  /** Use to fill the Linear mark. */
+  --logo-color-linear-1: light-dark(var(--neutral-000), var(--neutral-090));
+  /** Use to fill the React mark. */
+  --logo-color-react-1: var(--react-1);
+  /** Use to fill the first colour of the Slack mark. */
+  --logo-color-slack-1: var(--slack-1);
+  /** Use to fill the second colour of the Slack mark. */
+  --logo-color-slack-2: var(--slack-2);
+  /** Use to fill the third colour of the Slack mark. */
+  --logo-color-slack-3: var(--slack-3);
+  /** Use to fill the fourth colour of the Slack mark. */
+  --logo-color-slack-4: var(--slack-4);
+  /** Use to fill the first colour of the Subplane mark. */
+  --logo-color-subplane-1: light-dark(var(--neutral-018), var(--neutral-098));
+  /** Use to fill the second colour of the Subplane mark. */
+  --logo-color-subplane-2: light-dark(var(--neutral-030), var(--neutral-094));
+  /** Use to fill the third colour of the Subplane mark. */
+  --logo-color-subplane-3: light-dark(var(--neutral-044), var(--neutral-080));
+  /** Use to fill a one-colour logo on an inverse fill, such as a primary button, so it stays visible against it. Not for a whole group; use logo-inverse. */
+  --logo-color-inverse: light-dark(var(--neutral-100), var(--neutral-020));
+}
+
+@utility logo-* {
+  color: --value(--logo-color-*);
+}
+@utility logo-inverse {
+  --logo-color-github-1: var(--logo-color-inverse);
+  --logo-color-cursor-1: var(--logo-color-inverse);
+  --logo-color-linear-1: var(--logo-color-inverse);
+  --logo-color-react-1: var(--logo-color-inverse);
+}
+
+/* Pattern
+ * A drawn ground that shows what a flat fill cannot, such as how see-through a colour is. */
+/** Use to place a checked grid behind a colour that is partly see-through, to show it is see-through. */
+@utility transparency-grid {
+  background-image:
+    linear-gradient(
+      var(--transparency-grid-fill, var(--alpha-black-0)),
+      var(--transparency-grid-fill, var(--alpha-black-0))
+    ),
+    repeating-conic-gradient(
+      light-dark(var(--neutral-095), var(--neutral-024)) 0% 25%,
+      var(--alpha-black-0) 25% 50%
+    );
+  background-size:
+    auto,
+    calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 2);
+}
+
+/* ---- Type ---- */
+/* The type a run of text takes, picked by the text's job and its size. */
+@theme static {
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--font-mono);
+}
+
+/* Heading
+ * Titles that name a page, a section, a panel or a card, sized by how high they sit. */
+@utility text-heading-2xs {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-18);
+  font-weight: var(--font-weight-475);
+}
+@utility text-heading-xs {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-18);
+  font-weight: var(--font-weight-475);
+}
+@utility text-heading-sm {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-475);
+}
+@utility text-heading-md {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-22);
+  font-weight: var(--font-weight-500);
+}
+@utility text-heading-lg {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-20);
+  line-height: var(--line-height-24);
+  font-weight: var(--font-weight-550);
+}
+
+/* Label
+ * Short words on controls and fields, such as a button's name, a tab or a field's label. */
+@utility text-label-sm {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-11);
+  line-height: var(--line-height-15);
+  font-weight: var(--font-weight-450);
+}
+@utility text-label-md {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-450);
+}
+@utility text-label-lg {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-425);
+}
+@utility text-label-sm-mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-11);
+  line-height: var(--line-height-15);
+  font-weight: var(--font-weight-450);
+}
+@utility text-label-md-mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-weight: var(--font-weight-450);
+}
+@utility text-label-lg-mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-425);
+}
+
+/* Body
+ * Running text meant to be read, such as descriptions, messages, hints and notes. */
+@utility text-body-sm {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+}
+@utility text-body-md {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+}
+@utility text-body-lg {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+}
+@utility text-body-xl {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-15);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+}
+@utility text-body-sm-mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-20);
+  font-weight: var(--font-weight-400);
+}
+
+/* ---- Spacing ---- */
+/* The steps that padding, gap, sizes and offsets are counted in, each a multiple of the spacing unit. */
+
+@theme static {
+  --spacing-0: 0;
+  --spacing-0\.5: calc(var(--spacing-unit) * 0.5);
+  --spacing-1: calc(var(--spacing-unit) * 1);
+  --spacing-1\.5: calc(var(--spacing-unit) * 1.5);
+  --spacing-2: calc(var(--spacing-unit) * 2);
+  --spacing-2\.5: calc(var(--spacing-unit) * 2.5);
+  --spacing-3: calc(var(--spacing-unit) * 3);
+  --spacing-3\.5: calc(var(--spacing-unit) * 3.5);
+  --spacing-4: calc(var(--spacing-unit) * 4);
+  --spacing-4\.5: calc(var(--spacing-unit) * 4.5);
+  --spacing-5: calc(var(--spacing-unit) * 5);
+  --spacing-5\.5: calc(var(--spacing-unit) * 5.5);
+  --spacing-6: calc(var(--spacing-unit) * 6);
+  --spacing-7: calc(var(--spacing-unit) * 7);
+  --spacing-8: calc(var(--spacing-unit) * 8);
+  --spacing-9: calc(var(--spacing-unit) * 9);
+  --spacing-10: calc(var(--spacing-unit) * 10);
+  --spacing-10\.5: calc(var(--spacing-unit) * 10.5);
+  --spacing-11: calc(var(--spacing-unit) * 11);
+  --spacing-12: calc(var(--spacing-unit) * 12);
+  --spacing-14: calc(var(--spacing-unit) * 14);
+  --spacing-15\.5: calc(var(--spacing-unit) * 15.5);
+  --spacing-16: calc(var(--spacing-unit) * 16);
+  --spacing-18: calc(var(--spacing-unit) * 18);
+  --spacing-20: calc(var(--spacing-unit) * 20);
+  --spacing-21: calc(var(--spacing-unit) * 21);
+  --spacing-24: calc(var(--spacing-unit) * 24);
+  --spacing-25: calc(var(--spacing-unit) * 25);
+  --spacing-32: calc(var(--spacing-unit) * 32);
+  --spacing-36: calc(var(--spacing-unit) * 36);
+  --spacing-40: calc(var(--spacing-unit) * 40);
+  --spacing-44: calc(var(--spacing-unit) * 44);
+  --spacing-48: calc(var(--spacing-unit) * 48);
+  --spacing-52: calc(var(--spacing-unit) * 52);
+  --spacing-56: calc(var(--spacing-unit) * 56);
+  --spacing-60: calc(var(--spacing-unit) * 60);
+  --spacing-64: calc(var(--spacing-unit) * 64);
+  --spacing-72: calc(var(--spacing-unit) * 72);
+  --spacing-80: calc(var(--spacing-unit) * 80);
+  --spacing-82: calc(var(--spacing-unit) * 82);
+  --spacing-90: calc(var(--spacing-unit) * 90);
+  --spacing-96: calc(var(--spacing-unit) * 96);
+  --spacing-110: calc(var(--spacing-unit) * 110);
+  --spacing-130: calc(var(--spacing-unit) * 130);
+  --spacing-140: calc(var(--spacing-unit) * 140);
+  --spacing-160: calc(var(--spacing-unit) * 160);
+  --spacing-170: calc(var(--spacing-unit) * 170);
+  --spacing-172: calc(var(--spacing-unit) * 172);
+  --spacing-192: calc(var(--spacing-unit) * 192);
+  --spacing-200: calc(var(--spacing-unit) * 200);
+  --spacing-224: calc(var(--spacing-unit) * 224);
+  --spacing-250: calc(var(--spacing-unit) * 250);
+  --spacing-288: calc(var(--spacing-unit) * 288);
+}
+@utility size-* {
+  --size: --value(--spacing-*);
+}
+
+/* ---- Border width ---- */
+/* The weight of an element's edge or a dividing line, the same for every line of one kind. */
+
+@theme static {
+  --border-width-0: 0;
+  --border-width-0\.75: calc(var(--spacing-unit) * 0.1875);
+  --border-width-0\.8: calc(var(--spacing-unit) * 0.2);
+  --border-width-0\.875: calc(var(--spacing-unit) * 0.21875);
+  --border-width-1: calc(var(--spacing-unit) * 0.25);
+  --border-width-1\.25: calc(var(--spacing-unit) * 0.3125);
+  --border-width-1\.5: calc(var(--spacing-unit) * 0.375);
+  --border-width-2: calc(var(--spacing-unit) * 0.5);
+}
+
+/* ---- Stroke width ---- */
+/* The weight of an icon's lines, kept at its width whatever size the icon is drawn at. */
+
+@theme static {
+  --stroke-width-0\.8: calc(var(--spacing-unit) * 0.2);
+  --stroke-width-0\.875: calc(var(--spacing-unit) * 0.21875);
+  --stroke-width-1: calc(var(--spacing-unit) * 0.25);
+  --stroke-width-1\.25: calc(var(--spacing-unit) * 0.3125);
+  --stroke-width-1\.5: calc(var(--spacing-unit) * 0.375);
+}
+@utility stroke-* {
+  & * {
+    stroke-width: calc(--value(--stroke-width-*) * 24 / var(--size));
+  }
+}
+
+/* ---- Border radius ---- */
+/* The roundness of an element's corners, chosen by its kind and size. */
+
+@theme static {
+  --radius-none: 0;
+  --radius-xs: calc(var(--spacing-unit) * 0.5);
+  --radius-sm: calc(var(--spacing-unit) * 1);
+  --radius-md: calc(var(--spacing-unit) * 1.5);
+  --radius-lg: calc(var(--spacing-unit) * 2);
+  --radius-xl: calc(var(--spacing-unit) * 3);
+  --radius-full: calc(var(--spacing-unit) * infinity);
+}
+
+/* ---- Focus ---- */
+/* What a control adds to the one focus ring the base stylesheet draws, where the ring alone falls short. */
+
+/** Use to ring a whole control while the hidden or bare input inside it holds keyboard focus, to mark which control holds focus. */
+@utility focus-whole {
+  outline-offset: calc(var(--spacing-unit) * 0.25);
+  &:has(:is(input, textarea, button[aria-haspopup]):focus-visible),
+  &:is([data-force-state~='focus'] *) {
+    outline: calc(var(--spacing-unit) * 0.5) solid var(--border-color-focus);
+  }
+  & :is(input, textarea, button[aria-haspopup]),
+  &
+    .focus-whole.focus-whole:is(
+      :has(:focus-visible),
+      [data-force-state~='focus'] *
+    ) {
+    outline: none;
+  }
+}
+
+/** Use to ring a control inside its edge when its holder clips it, so the ring stays visible despite the clipping. */
+@utility focus-inside {
+  &,
+  &.focus-whole {
+    outline-offset: calc(var(--spacing-unit) * -0.5);
+  }
+}
+
+/* ---- Opacity ---- */
+/* Makes a whole element see-through, to show a state it is in. */
+
+@theme static {
+  /** Use to fade a control that cannot be used, to show it is off. */
+  --opacity-disabled: var(--opacity-60);
+}
+
+/* ---- Shadow ---- */
+/* A shadow under something raised off the page, picked by how far it is raised. */
+
+@theme static {
+  /** Use to remove a shadow an element would otherwise take, so it lies flat. */
+  --shadow-none: 0 0 var(--alpha-black-0);
+  /** Use to raise something a little where it sits, such as a button or a card, to show it can be pressed or picked up, or a zoom readout among buttons, to match them. */
+  --shadow-xs: var(--shadow-x-0) var(--shadow-y-1) var(--shadow-blur-2)
+    var(--shadow-spread--1) var(--alpha-black-4);
+  /** Use to raise a panel that opens from a control, such as a menu or a popover, to lift it above the page. */
+  --shadow-sm: var(--shadow-x-0) var(--shadow-y-4) var(--shadow-blur-12)
+    var(--shadow-spread--2) var(--alpha-black-15);
+  /** Use to raise a short message over the page, such as a toast, so it floats above the work. */
+  --shadow-md: var(--shadow-x-0) var(--shadow-y-8) var(--shadow-blur-24)
+    var(--shadow-spread--4) var(--alpha-black-25);
+  /** Use to raise a layer over the whole window, such as a modal or a drawer, to lift it above everything. */
+  --shadow-lg: var(--shadow-x-0) var(--shadow-y-12) var(--shadow-blur-40)
+    var(--shadow-spread--6) var(--alpha-black-30);
+}
+
+.dark {
+  --shadow-xs: var(--shadow-x-0) var(--shadow-y-1) var(--shadow-blur-2)
+    var(--shadow-spread--1) var(--alpha-black-15);
+  --shadow-sm: var(--shadow-x-0) var(--shadow-y-6) var(--shadow-blur-16)
+    var(--shadow-spread--2) var(--neutral-000);
+  --shadow-md: var(--shadow-x-0) var(--shadow-y-10) var(--shadow-blur-32)
+    var(--shadow-spread--4) var(--neutral-000);
+  --shadow-lg: var(--shadow-x-0) var(--shadow-y-16) var(--shadow-blur-36)
+    var(--shadow-spread--6) var(--neutral-000);
+}
+
+@utility shadow-* {
+  box-shadow: --value(--shadow-*);
+}
+
+/* ---- Fade ---- */
+/* Softens the edge where content runs out of view or under a control, to show there is more or keep the control clear. */
+
+/** Use to fade a scrolling area's top and bottom edges while content is hidden past them, to hint that there is more. */
+@utility fade-scroll {
+  mask-image:
+    linear-gradient(
+      to bottom,
+      var(--alpha-black-0),
+      var(--neutral-000) calc(var(--spacing-unit) * 8)
+    ),
+    linear-gradient(
+      to bottom,
+      var(--neutral-000) calc(100% - var(--spacing-unit) * 8),
+      var(--alpha-black-0)
+    );
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+  mask-position:
+    0 100%,
+    0 0;
+  mask-size:
+    100% calc(100% + var(--spacing-unit) * 8),
+    100% calc(100% + var(--spacing-unit) * 8);
+  @supports (animation-timeline: scroll()) {
+    animation:
+      fade-scroll-top var(--curve-linear) both,
+      fade-scroll-bottom var(--curve-linear) both;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range:
+      0 calc(var(--spacing-unit) * 8),
+      calc(100% - var(--spacing-unit) * 8) 100%;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+@keyframes fade-scroll-top {
+  from {
+    mask-position:
+      0 100%,
+      0 0;
+  }
+  to {
+    mask-position:
+      0 0,
+      0 0;
+  }
+}
+
+@keyframes fade-scroll-bottom {
+  from {
+    mask-size:
+      100% calc(100% + var(--spacing-unit) * 8),
+      100% 100%;
+  }
+  to {
+    mask-size:
+      100% calc(100% + var(--spacing-unit) * 8),
+      100% calc(100% + var(--spacing-unit) * 8);
+  }
+}
+
+/** Use to fade a row's content where a small control sits over its end, so the control stays legible. */
+@utility fade-end {
+  mask-image: linear-gradient(
+    to right,
+    var(--neutral-000) calc(100% - var(--spacing-unit) * 7.5),
+    var(--alpha-black-0) calc(100% - var(--spacing-unit) * 3.5)
+  );
+}
+
+/* ---- Float ---- */
+/* Places something that floats over the page, or stays pinned while content scrolls. */
+
+/** Use to place something in the centre of the window with a dimmer behind it, such as a modal or the command menu, so it takes priority over the page. */
+@utility float-centre {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--spacing-unit) * 6);
+}
+
+/** Use to place a full-height panel on the window's right edge with a dimmer behind it, such as a drawer, so the page stays in view. */
+@utility float-side {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-50);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/** Use to place short messages at the bottom middle of the window, letting clicks pass around them, such as toasts, so the page stays usable around them. */
+@utility float-bottom {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(var(--spacing-unit) * 6);
+  z-index: var(--z-60);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: calc(var(--spacing-unit) * 3);
+  padding-inline: calc(var(--spacing-unit) * 4);
+  pointer-events: none;
+  & > * {
+    pointer-events: auto;
+  }
+}
+
+/** Use to place controls over a canvas that pans beneath them, letting clicks pass around them, so the canvas stays fully usable beneath them. */
+@utility float-over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  & > * > * {
+    pointer-events: auto;
+  }
+}
+
+/** Use to place something at the pointer anywhere in the window, such as a tab being dragged, letting the pointer pass through it, so it moves with the pointer over the page. */
+@utility float-pointer {
+  position: fixed;
+  pointer-events: none;
+}
+
+/** Use to pin something to the top of an area while what's under it scrolls, such as a table header, so it stays as a fixed reference. */
+@utility pin-top {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-20);
+}
+
+/* ---- Stacking ---- */
+/* Which element sits in front where two overlap, for use only when the wrong one would show on top. */
+
+@theme static {
+  /** Use to layer something over a neighbouring pane, such as a resize line, so it can always be grabbed. Not for a sticky header; use pin-top. */
+  --z-index-pinned: var(--z-20);
+  /** Use to layer something over the whole window, such as a tab being dragged, so nothing hides it. */
+  --z-index-overlay: var(--z-50);
+}
+
+/* ---- Container ---- */
+/* Grids that fit what holds them, and the widths at which a layout that changes shape switches. */
+
+/* Layout width
+ * The widths of what holds a layout at which the layout changes shape, written before a class. */
+@theme static {
+  --container-3xl: 768px;
+}
+
+/* Grid
+ * Columns that fit themselves to what holds them, with no switch. */
+/** Use to place a group of cards in as many columns as fit, up to three, so they line up in rows for scanning. */
+@utility grid-cols-cards {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      max(
+        min(var(--spacing-60), 100%),
+        calc((100% - var(--spacing-3) * 2) / 3)
+      ),
+      1fr
+    )
+  );
+}
+
+/* ---- Motion ---- */
+/* How something moves as it enters, leaves or keeps moving, and how a change of state is eased. */
+
+@theme static {
+  --default-transition-duration: var(--duration-150);
+  --default-transition-timing-function: var(--curve-in-out);
+}
+
+/* Named motion
+ * A whole movement played on something as it enters, as it leaves, or for as long as it shows. */
+@theme static {
+  /** Use to open something in place, such as a panel from a control or a modal, to show where it came from. */
+  --animate-pop-in: pop-in var(--duration-150) var(--curve-ease);
+  /** Use to close something that opened in place, such as a panel from a control or a modal, to show where it went. */
+  --animate-pop-out: pop-out var(--duration-150) var(--curve-ease);
+  /** Use to bring in a hint beside the thing it names, moving a little away from it, to show what it belongs to. */
+  --animate-nudge-in: nudge-in var(--duration-150) var(--curve-ease);
+  /** Use to bring a full-height panel in from the window's right edge, to show where it came from. */
+  --animate-slide-in: slide-in var(--duration-150) var(--curve-ease);
+  /** Use to take a full-height panel out by the window's right edge, to show where it went. */
+  --animate-slide-out: slide-out var(--duration-150) var(--curve-ease);
+  /** Use to bring a short message up into place over the page, so its arrival stands out. */
+  --animate-rise-in: rise-in var(--duration-150) var(--curve-ease);
+  /** Use to fade in the dimmer behind a layer over the window as it opens, to move attention to the layer. */
+  --animate-scrim-in: scrim-in var(--duration-150) var(--curve-out);
+  /** Use to fade out the dimmer behind a layer over the window as it closes, to return attention to the page. */
+  --animate-scrim-out: scrim-out var(--duration-150) var(--curve-in);
+  /** Use to spin the loading mark of something that is working, to show work is under way. */
+  --animate-spin: spin var(--duration-1000) var(--curve-linear) infinite;
+  /** Use to pulse a status dot when something live is happening, to signal that it is live now. */
+  --animate-ping: pulse-ring var(--duration-1800) var(--curve-out) infinite;
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+  @keyframes pop-out {
+    to {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+  @keyframes nudge-in {
+    from {
+      opacity: 0;
+      transform: translate(var(--nudge-x, 0), var(--nudge-y, 0)) scale(0.95);
+    }
+  }
+  @keyframes slide-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes slide-out {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--spacing-unit) * 2));
+    }
+  }
+  @keyframes scrim-in {
+    from {
+      background-color: var(--alpha-black-0);
+    }
+  }
+  @keyframes scrim-out {
+    to {
+      background-color: var(--alpha-black-0);
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      opacity: var(--opacity-60);
+      transform: scale(1);
+    }
+    75%,
+    100% {
+      opacity: var(--opacity-0);
+      transform: scale(2.5);
+    }
+  }
+}
+
+@utility animate-nudge-in {
+  &[data-placement='top'] {
+    --nudge-y: calc(var(--spacing-unit) * 2);
+  }
+  &[data-placement='bottom'] {
+    --nudge-y: calc(var(--spacing-unit) * -2);
+  }
+  &[data-placement='left'] {
+    --nudge-x: calc(var(--spacing-unit) * 2);
+  }
+  &[data-placement='right'] {
+    --nudge-x: calc(var(--spacing-unit) * -2);
+  }
+}
+
+/** Use to shimmer words that stand for work in progress, to show the work is still going. */
+@utility shimmer-text {
+  background-image: linear-gradient(
+    to right,
+    var(--text-color-tertiary),
+    var(--text-color-primary),
+    var(--text-color-tertiary)
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: var(--alpha-black-0);
+  animation: shimmer var(--duration-2000) var(--curve-linear) infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Transition
+ * The time and curve of an eased change of state, on an arrow that turns or a bar that fills. */
+@theme static {
+  --transition-duration-200: var(--duration-200);
+  --transition-duration-300: var(--duration-300);
+  --ease-in-out: var(--curve-in-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animate-pop-in: none;
+    --animate-pop-out: none;
+    --animate-nudge-in: none;
+    --animate-slide-in: none;
+    --animate-slide-out: none;
+    --animate-rise-in: none;
+    --animate-scrim-in: none;
+    --animate-scrim-out: none;
+    --animate-ping: none;
+  }
+  * {
+    transition-property: none;
+  }
+}
+
+/* ==== States ==== */
+
+/* ---- State ---- */
+/* The states an element can be in, such as hovered, pressed or chosen, written before a class. */
+
+/** Holds while a mouse or pen pointer rests on an element that can be used. */
+@custom-variant state-hover {
+  &[data-hovered]:where(
+      :not(
+        :disabled,
+        [data-disabled],
+        [aria-disabled='true'],
+        [data-force-state~='disabled'] *
+      )
+    ) {
+    @slot;
+  }
+  &:is([data-force-state~='hover'] *):where(
+      :not(
+        :disabled,
+        [data-disabled],
+        [aria-disabled='true'],
+        [data-force-state~='disabled'] *
+      )
+    ) {
+    @slot;
+  }
+}
+
+/** Holds while the element has focus that the keyboard gave it. */
+@custom-variant state-focus (&:is(:focus-visible, [data-focus-visible], [data-force-state~='focus'] *));
+
+/** Holds while the element is held down. */
+@custom-variant state-pressed (&:is(:active, [data-pressed], [data-force-state~='pressed'] *):where(:not(:disabled, [data-disabled], [aria-disabled='true'], [data-force-state~='disabled'] *)));
+
+/** Holds while the element is the chosen one: a ticked control, the open tab or the current page. */
+@custom-variant state-selected (&:is([data-selected], [aria-selected='true'], [aria-current]:not([aria-current='false']), [data-force-state~='selected'] *));
+
+/** Holds while the element cannot be used, whether or not it can still take focus. */
+@custom-variant state-disabled (&:is(:disabled, [data-disabled], [aria-disabled='true'], [data-force-state~='disabled'] *));
+
+/* ---- Mode ---- */
+/* Which mode the page is in, for the few classes an element takes in one mode alone. */
+
+/** Holds while dark mode is on. */
+@custom-variant dark (&:is(.dark *));

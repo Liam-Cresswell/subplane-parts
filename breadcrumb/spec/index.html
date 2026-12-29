@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breadcrumb parts</title>
+<meta name="claude:search" content="A spec for a breadcrumb trail and the header bar that holds it, from a design system. It shows the trail at two to six levels and the bar with its search, with their props and how they are packaged to rebuild in another stack. Similar to a component page in a design system's documentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(oklch(97.5% 0 0),oklch(12% 0 0));
+--box:light-dark(#fff,oklch(15.5% 0 0));
+--soft:light-dark(oklch(98% 0 0),oklch(17.5% 0 0));
+--sunk:light-dark(oklch(96% 0 0),oklch(24% 0 0));
+--line:light-dark(oklch(93% 0 0),oklch(24% 0 0));
+--line2:light-dark(oklch(86% 0 0),oklch(37% 0 0));
+--ink:light-dark(oklch(19.5% 0 0),oklch(96% 0 0));
+--ink2:light-dark(oklch(39% 0 0),oklch(72% 0 0));
+--ink3:light-dark(oklch(54% 0 0),oklch(60% 0 0));
+--hover:light-dark(oklch(0% 0 0 / .035),oklch(100% 0 0 / .05));
+--focus:light-dark(oklch(55.58% .1622 252.2),oklch(76.42% .1257 249.5));
+--ok:light-dark(oklch(60% .15 155),oklch(70% .15 155));
+--warn:light-dark(oklch(70% .16 67),oklch(75% .14 70));
+--bad:light-dark(oklch(57% .22 29),oklch(65% .17 20));
+--todo:light-dark(oklch(70% 0 0),oklch(50% 0 0))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:40px max(16px,4vw) 80px}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.05;font-weight:550;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:20px;font-weight:550;margin:56px 0 6px;letter-spacing:-.01em}
+h3{font-size:15px;font-weight:550;margin:28px 0 6px}
+p{margin:0 0 12px;max-width:68ch;color:var(--ink2)}
+p.lead{font-size:17px;color:var(--ink)}
+code,.mono{font-family:'Geist Mono',ui-monospace,monospace;font-size:.9em}
+p code,li code,td code{background:var(--sunk);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--box);border:.75px solid var(--line2);border-radius:8px;padding:14px 16px;font:13px/1.6 'Geist Mono',monospace;margin:0}
+.tabs{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:2px;overflow-x:auto;border-bottom:.75px solid var(--line2);margin:24px 0 0;scrollbar-width:none}
+.tabs button{flex:none;font:inherit;font-size:14px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink3);padding:12px 12px 10px;cursor:pointer;min-height:44px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+.tabs button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:4px}
+.tabs b{font-weight:450;color:var(--ink3);margin-right:6px;font-variant-numeric:tabular-nums}
+.panel h2:first-child{margin-top:32px}
+.next{display:flex;justify-content:flex-end;gap:8px;margin-top:40px;padding-top:20px;border-top:.75px solid var(--line)}
+.next button{font:inherit;font-size:14px;font-weight:500;background:var(--box);color:var(--ink);border:.75px solid var(--line2);border-radius:8px;padding:10px 16px;cursor:pointer;min-height:44px}
+.next button:hover{background:var(--hover)}
+.next button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 0}
+.nav a{color:var(--ink2);text-decoration:none;border:.75px solid var(--line2);border-radius:999px;padding:4px 12px;font-size:13px}
+.nav a:hover{color:var(--ink);background:var(--hover)}
+.scroll{overflow-x:auto}
+ul{padding-left:20px;color:var(--ink2);max-width:68ch}li{margin:4px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
+.card{background:var(--box);border:.75px solid var(--line);border-radius:8px;padding:16px 18px}
+.card h3{margin:0 0 4px}.card p{margin:0;font-size:14px}
+.lvl{display:inline-block;font-size:12px;color:var(--ink3);border:.75px solid var(--line2);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+
+/* the compact table */
+.ct{background:var(--box);border:.75px solid var(--line);border-radius:8px;overflow:hidden}
+.ct table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;font-size:14px}
+.ct td,.ct th{border-bottom:.75px solid var(--line);height:40px;padding:10px 16px 8px;vertical-align:top;white-space:nowrap}
+.ct tr:last-child>td{border-bottom:0}
+.ct tr.dash>td,.ct tr.dash>th{border-bottom-style:dashed}
+.ct th{font-weight:450;color:var(--ink3);height:36px;padding-top:8px;font-size:13px}
+.ct .chev{width:1px;padding-right:0}
+.ct .lab{width:176px;min-width:176px}
+.ct .val{width:100%;max-width:0}
+.ct .end{width:1px;text-align:right}
+.ct col.labc{width:176px}
+.ct .cut{display:block;overflow:hidden;text-overflow:ellipsis}
+.ct .sec{color:var(--ink2)}
+.ct .wrap{white-space:normal}
+.ct tr[aria-expanded]{cursor:pointer}
+.ct tr[aria-expanded]:hover>td{background:var(--hover)}
+.ct tr[aria-disabled]{cursor:not-allowed}
+.ct tr[aria-disabled] .cv{opacity:.4}
+.ct tr:focus-visible{outline:none}
+.ct tr:focus-visible>td{box-shadow:inset 0 2px 0 0 var(--focus),inset 0 -2px 0 0 var(--focus)}
+.ct tr:focus-visible>td:first-child{box-shadow:inset 2px 2px 0 0 var(--focus),inset 0 -2px 0 0 var(--focus)}
+.ct tr:focus-visible>td:last-child{box-shadow:inset -2px 2px 0 0 var(--focus),inset 0 -2px 0 0 var(--focus)}
+.ct tr.head>th{background:var(--soft)}
+.cv{display:inline-flex;width:12px;height:20px;align-items:center;justify-content:center;transition:transform .2s}
+tr[aria-expanded=true] .cv{transform:rotate(90deg)}
+.cv svg{width:10px;height:10px;stroke:var(--ink2);fill:none;stroke-width:2.2}
+.bl{display:inline-flex;align-items:center;gap:4px;height:24px;margin:-2px 0;padding:0 8px;border-radius:6px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;opacity:0;transition:opacity .12s}
+.bl:hover{background:var(--hover)}.bl:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.ct tr:hover .bl,.ct tr:focus .bl,.ct tr:focus-within .bl{opacity:1}
+@media (hover:none){.bl{opacity:1}}
+.tag{display:inline-block;font:12px/18px 'Geist Mono',monospace;background:var(--sunk);border-radius:4px;padding:0 6px;margin-right:4px;color:var(--ink)}
+.st{display:inline-flex;align-items:center;height:20px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.codecell{width:100%;font:12.5px/1.6 'Geist Mono',monospace;background:var(--sunk);border-radius:6px;padding:8px 10px;white-space:pre;overflow-x:auto;color:var(--ink);margin:-2px 0}
+.demo-head{margin:28px 0 12px}
+.demo-head h3{margin:0}.demo-head p{margin:0;font-size:14px}
+.note{font-size:13px;color:var(--ink3);margin-top:8px}
+.examples,.spec-examples{display:grid;gap:28px;margin-top:8px}
+.ex h3{margin:0 0 4px}
+.ex h3{margin:0 0 4px}.ex p{font-size:14px}
+
+/* the level diagram */
+.levels{display:grid;gap:8px;margin-top:16px}
+.levels div{background:var(--box);border:.75px solid var(--line);border-radius:8px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 16px}
+.levels div:nth-child(2){margin-left:24px}.levels div:nth-child(3){margin-left:48px}
+.levels b{font-weight:550}.levels span{color:var(--ink2);font-size:14px}
+@media(max-width:600px){.levels div{grid-template-columns:1fr}}
+
+/* props tables */
+.props{border-collapse:collapse;width:100%;table-layout:fixed;min-width:640px;font-size:14px;background:var(--box);border:.75px solid var(--line);border-radius:8px}
+.props th,.props td{text-align:left;padding:9px 14px;border-bottom:.75px solid var(--line);vertical-align:top}
+.props th{font-weight:450;color:var(--ink3);font-size:13px}
+.props th:nth-child(1){width:176px}.props th:nth-child(2){width:280px}
+.props td:nth-child(2){color:var(--ink2)}
+.props tr:last-child td{border-bottom:0}
+.tree{font:13px/1.7 'Geist Mono',monospace;color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){.cv,.bl{transition:none}}
+@media(max-width:600px){.props{font-size:13px}}
+.cth{margin:20px 0 12px}.cth h3{margin:0}.cth p{margin:2px 0 0;font-size:14px}
+.ln{display:inline-block;width:2ch;margin-right:12px;text-align:right;color:var(--ink3);user-select:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ct.gallery .bl{opacity:1}
+.ct.gallery td:first-child{width:176px;min-width:176px}
+.anat{display:grid;gap:12px;margin-top:16px}
+.anat .ct td{position:relative}
+.anat .ct td.pad{background:repeating-linear-gradient(135deg,var(--sunk) 0 4px,transparent 4px 8px);padding:0;width:16px;min-width:16px}
+.measure{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;color:var(--ink3)}
+.measure b{color:var(--ink);font-weight:500;margin-right:6px}
+
+.demo{background:var(--box);border:.75px solid var(--line);border-radius:8px;padding:20px}
+.demo.bar{padding:0;overflow:hidden}
+</style>
+  <script type="module" crossorigin src="./assets/index-B0l2rlsD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-in2lrLPi.css">
+</head>
+<body>
+<main>
+<h1>Breadcrumb</h1>
+<p class="lead">A trail of links from the top level down to the current page, and the bar that holds it at the top of a page with a search beside it.</p>
+<p>Packaged from Subplane's <code>Breadcrumb</code> and its old <code>BreadcrumbBar</code>, to be rebuilt in another design system's stack: <code>AGENTS.md</code> beside this page is the brief. Everything on this page is placed by Subplane's own components.</p>
+
+<h2>Breadcrumb <span class="lvl">component</span></h2>
+<p>Two to six levels, left to right. The first is in the primary ink, the rest in the secondary, with a <code>›</code> between them. The last level is the current page and is not a link. A level with no address is not a link either. Hover a level to see it darken.</p>
+<div class="examples">
+<div class="ex"><h3>Two levels</h3><div class="demo" id="bc2"></div></div>
+<div class="ex"><h3>Four levels, one only named</h3><p>Settings has no address, so the trail names it but it cannot be clicked.</p><div class="demo" id="bc4"></div></div>
+<div class="ex"><h3>Six levels, the most a trail takes</h3><div class="demo" id="bc6"></div></div>
+</div>
+<h3>Props</h3>
+<div class="scroll"><table class="props"><thead><tr><th>Prop</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>items</code></td><td><code>BreadcrumbItem[]</code></td><td>The levels, left to right: 2 to 6. The last is the current page.</td></tr>
+</tbody></table></div>
+<h3>A level</h3>
+<div class="scroll"><table class="props"><thead><tr><th>Field</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>label</code></td><td><code>string</code></td><td>The page or section's own title, as short as it is elsewhere.</td></tr>
+<tr><td><code>href</code></td><td><code>string?</code></td><td>Where the level goes, which makes it a link. Left out, the level is only named.</td></tr>
+<tr><td><code>onClick</code></td><td><code>(event) =&gt; void</code></td><td>Runs on a click, for handing the address to the app's router. Only a level with <code>href</code> takes it, and the link keeps its address so it still opens in a new tab.</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Changed from Subplane's: at most six levels, where Subplane takes ten and folds the middle ones into an <code>Ellipsis</code>; and no icon or product-area mark before a level. The <code>Ellipsis</code> is packaged beside it for later use.</p>
+
+<h2>BreadcrumbBar <span class="lvl">pattern</span></h2>
+<p>A page's top header strip, 56px tall with a line under it: the trail on the left, a 384px search on the right. Its layout is fixed and it takes no children.</p>
+<div class="examples">
+<div class="ex"><h3>With a shortcut</h3><div class="demo bar" id="bar"></div></div>
+</div>
+<h3>Props</h3>
+<div class="scroll"><table class="props"><thead><tr><th>Prop</th><th>Type</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>items</code></td><td><code>BreadcrumbItem[]</code></td><td>The trail, 2 to 6 levels, as Breadcrumb takes it.</td></tr>
+<tr><td><code>searchPlaceholder</code></td><td><code>string</code></td><td>Shown in the empty search, and its name for a screen reader. Name what is searched, such as "Search components, tokens, issues".</td></tr>
+<tr><td><code>searchValue</code></td><td><code>string?</code></td><td>The search text. Left out, the search holds its own.</td></tr>
+<tr><td><code>onSearchValueChange</code></td><td><code>(value: string) =&gt; void</code></td><td>Fires with the search text as it changes, cleared included.</td></tr>
+<tr><td><code>searchShortcut</code></td><td><code>string[]?</code></td><td>The keyboard shortcut that reaches the search, such as <code>['⌘', 'K']</code>, shown on the field's trailing edge.</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Rebuilt from the BreadcrumbBar Subplane removed in October 2026, on today's <code>Breadcrumb</code> and <code>SearchField</code>. The old bar could also turn its search into a button that opens a search elsewhere, such as a command menu; that was left out, since a button would do it better than a field that cannot be typed in.</p>
+<p class="note">Sample content.</p>
+</main>
+</body>
+</html>
